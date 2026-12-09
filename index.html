@@ -35,7 +35,30 @@ button.secondary{background:#fff;color:var(--accent);border:1px solid var(--acce
 .card .name{font-size:19px;font-weight:bold;margin:4px 0}
 .card .meta{font-size:14px;color:#666;font-family:Helvetica,Arial,sans-serif}
 footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,sans-serif}
+
+.hidden{display:none}
+.studentbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;font-family:Helvetica,Arial,sans-serif;font-size:14px}
+.startcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:20px}
+.startcard h2{margin:0 0 10px;font-size:20px;color:var(--ink);border-bottom:none;padding-bottom:0}
+.startcard label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:13px;font-weight:bold;margin:10px 0 4px}
+.startcard input[type=text]{width:100%;padding:10px 12px;font-size:16px;border:1px solid #c9bda9;border-radius:6px;font-family:Helvetica,Arial,sans-serif}
+.startcard button{margin-top:14px}
 </style></head><body><div class="wrap">
+<div class="studentbar hidden" id="studentBar"><span id="studentLine"></span></div>
+<section class="view" id="view-start" data-title="Plum Creek ISEE Reading Practice — All 41 Chapters">
+<h1>On the Banks of Plum Creek</h1>
+<p class="subtitle">ISEE Middle Level Intensive Reading Practice</p>
+<div class="startcard">
+<h2>Start the exercise</h2>
+<label for="studentName">Name</label>
+<input type="text" id="studentName" placeholder="Your name">
+<label for="studentClass">Class</label>
+<input type="text" id="studentClass" placeholder="Your class">
+<button type="button" id="startBtn">Start reading</button>
+<p id="startError" style="color:var(--bad);font-family:Helvetica,Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+</div>
+</section>
+
 <section class="view" id="view-home" data-title="Plum Creek ISEE Reading Practice — All 41 Chapters">
 <h1>On the Banks of Plum Creek</h1>
 <p class="subtitle">ISEE Middle Level Intensive Reading Practice</p>
@@ -3549,8 +3572,11 @@ footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,san
 <footer>On the Banks of Plum Creek — ISEE Middle Level intensive reading practice, Chapter 41 of 41.</footer>
 </section>
 </div><script>
+var started=false;
 function showView(){
   var hash=(location.hash||'#home').slice(1);
+  if(!started){hash='start';}
+  else if(hash==='start'){hash='home';}
   var target=document.getElementById('view-'+hash);
   if(!target){hash='home';target=document.getElementById('view-home');}
   document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v===target);});
@@ -3590,5 +3616,14 @@ function resetQuiz(chapter){
   document.getElementById('score-ch'+chapter).textContent='';
   window.scrollTo({top:0,behavior:'smooth'});
 }
+document.getElementById('startBtn').onclick=function(){
+  var name=document.getElementById('studentName').value.trim();
+  var cls=document.getElementById('studentClass').value.trim();
+  if(!name||!cls){document.getElementById('startError').style.display='block';return;}
+  document.getElementById('studentLine').textContent=name+' · '+cls;
+  document.getElementById('studentBar').classList.remove('hidden');
+  started=true;
+  showView();
+};
 showView();
 </script></body></html>
