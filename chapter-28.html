@@ -33,10 +33,29 @@ button.secondary{background:#fff;color:var(--accent);border:1px solid var(--acce
 .card .name{font-size:19px;font-weight:bold;margin:4px 0}
 .card .meta{font-size:14px;color:#666;font-family:Helvetica,Arial,sans-serif}
 footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,sans-serif}
+
+.hidden{display:none}
+#studentCard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
+#studentCard h2{margin-top:0}
+#studentCard label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:12px 0 4px}
+#studentCard input[type=text]{width:100%;max-width:340px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:Georgia,'Times New Roman',serif}
+#studentCard button{margin-top:16px}
+#studentLine{font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:0 0 4px}
 </style></head><body><div class="wrap">
 <h1>Intensive Reading Comprehension: Chapter 28</h1>
 <p class="subtitle">On the Banks of Plum Creek by Laura Ingalls Wilder  |  ISEE Middle Level (Difficult)</p>
 <div class="directions">Directions: Read the following extract from Chapter 28 (&quot;The Letter&quot;) carefully, then answer the six multiple-choice questions that follow. Refer to the numbered paragraphs [1], [2], etc., when checking your evidence.</div>
+<div id="studentCard">
+<h2>Start the exercise</h2>
+<label for="studentName">Name</label>
+<input type="text" id="studentName" placeholder="Your name">
+<label for="studentClass">Class</label>
+<input type="text" id="studentClass" placeholder="Your class">
+<button id="startBtn" type="button">Start reading</button>
+<p id="startError" style="color:var(--bad);font-family:Helvetica,Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+</div>
+<div id="quizArea" class="hidden">
+<p id="studentLine"></p>
 <h2>Part I: Reading Passage — &quot;The Letter&quot;</h2>
 <div class="passage">
 <p>[1]  All day long Laura missed Pa, and at night when the wind blew lonesomely over the dark land, she felt hollow and aching.</p>
@@ -117,6 +136,7 @@ footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,san
 <button type="button" class="secondary" onclick="resetQuiz()">Retry / reset</button>
 <span id="score" role="status"></span>
 </div>
+</div>
 <footer>On the Banks of Plum Creek — ISEE Middle Level intensive reading practice, Chapter 28 of 41.<br>M2 Education · Teacher Elise</footer>
 </div><script>
 function checkAnswers(){
@@ -147,4 +167,17 @@ function resetQuiz(){
   document.getElementById('score').textContent='';
   window.scrollTo({top:0,behavior:'smooth'});
 }
+
+document.getElementById("startBtn").onclick = function(){
+  var name = document.getElementById("studentName").value.trim();
+  var cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  window.scrollTo(0, 0);
+};
 </script></body></html>
