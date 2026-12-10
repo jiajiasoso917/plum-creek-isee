@@ -33,29 +33,38 @@ button.secondary{background:#fff;color:var(--accent);border:1px solid var(--acce
 .card .name{font-size:19px;font-weight:bold;margin:4px 0}
 .card .meta{font-size:14px;color:#666;font-family:Helvetica,Arial,sans-serif}
 footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,sans-serif}
-
-.hidden{display:none}
-#studentCard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
-#studentCard h2{margin-top:0}
-#studentCard label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:12px 0 4px}
-#studentCard input[type=text]{width:100%;max-width:340px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:Georgia,'Times New Roman',serif}
-#studentCard button{margin-top:16px}
-#studentLine{font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:0 0 4px}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 6px;font-weight:bold}
+.meta-line{text-align:center;color:#666;font-family:Helvetica,Arial,sans-serif;font-size:15px;margin:0 0 18px}
+.start-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:28px 0;font-family:Helvetica,Arial,sans-serif}
+.start-card h2{border:0;margin:0 0 18px;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.start-card label{display:block;font-weight:bold;margin:14px 0 6px}
+.start-card input[type=text]{width:100%;font-size:17px;padding:13px 15px;border:1px solid var(--line);border-radius:9px;font-family:inherit;background:#fff;color:var(--ink)}
+.start-card button{margin-top:22px}
+.start-error{display:none;color:var(--bad);font-weight:bold;margin:14px 0 0}
+.start-error.show{display:block}
+.student-line{font-family:Helvetica,Arial,sans-serif;font-weight:bold;color:var(--accent2);margin:24px 0 0}
+label.opt.locked{cursor:default}
+label.opt.locked:hover{border-color:var(--line)}
+label.opt.correct:hover{border-color:var(--good)}
+label.opt.incorrect:hover{border-color:var(--bad)}
 </style></head><body><div class="wrap">
-<h1>Intensive Reading Comprehension: Chapter 26</h1>
+<p class="kicker">M2 Education · Teacher Elise · ISEE Middle Level</p>
+<h1>Reading Comprehension Exercise: On the Banks of Plum Creek</h1>
+<p class="subtitle">Intensive Reading Comprehension: Chapter 26 — Grasshopper Eggs</p>
+<p class="meta-line">Chapter 26 · Laura Ingalls Wilder · 6 questions</p>
 <p class="subtitle">On the Banks of Plum Creek by Laura Ingalls Wilder  |  ISEE Middle Level (Difficult)</p>
-<div class="directions">Directions: Read the following extract from Chapter 26 (&quot;Grasshopper Eggs&quot;) carefully, then answer the six multiple-choice questions that follow. Refer to the numbered paragraphs [1], [2], etc., when checking your evidence.</div>
-<div id="studentCard">
+<div class="directions">Directions: Read the following extract from Chapter 26 (&quot;Grasshopper Eggs&quot;) carefully, then answer the six multiple-choice questions that follow. Refer to the numbered paragraphs [1], [2], etc., when checking your evidence. Click any option (A–D) for immediate answer verification and a full explanation. Your score updates as you progress.</div>
+<div class="start-card" id="start-card">
 <h2>Start the exercise</h2>
-<label for="studentName">Name</label>
-<input type="text" id="studentName" placeholder="Your name">
-<label for="studentClass">Class</label>
-<input type="text" id="studentClass" placeholder="Your class">
-<button id="startBtn" type="button">Start reading</button>
-<p id="startError" style="color:var(--bad);font-family:Helvetica,Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+<label for="student-name">Name</label>
+<input type="text" id="student-name" placeholder="Your name" autocomplete="name" onkeydown="startOnEnter(event)">
+<label for="student-class">Class</label>
+<input type="text" id="student-class" placeholder="Your class" onkeydown="startOnEnter(event)">
+<p class="start-error" id="start-error" role="alert"></p>
+<button type="button" onclick="startExercise()">Start reading</button>
 </div>
-<div id="quizArea" class="hidden">
-<p id="studentLine"></p>
+<div id="exercise" hidden>
+<p class="student-line"><span id="student-line"></span> · <span id="score" role="status"></span></p>
 <h2>Part I: Reading Passage — &quot;Grasshopper Eggs&quot;</h2>
 <div class="passage">
 <p>[1]  Laura started toward the wheat-field to ask Pa about it. But Pa was not ploughing. Sam and David were standing still with the plough, and Pa was walking on the unploughed ground, looking at it. Then Laura saw him go to the plough and lift it out of the furrow. He went, driving Sam and David toward the stable with the idle plough.</p>
@@ -85,105 +94,129 @@ footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,san
 <h2>Part II: Comprehension Questions (ISEE Middle Level)</h2>
 <section class="q" data-answer="A">
 <p class="stem">1. In paragraph 4, what does Pa mean when he says, &#x27;The ground’s honeycombed with them&#x27;?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q1" value="A"> <strong>(A)</strong> The earth is completely riddled with closely packed egg-holes, like a beehive&#x27;s comb.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q1" value="B"> <strong>(B)</strong> The soil has turned sweet and rich from the grasshoppers.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q1" value="C"> <strong>(C)</strong> The ground has cracked into large dry boulders.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q1" value="D"> <strong>(D)</strong> Bees have built nests in the furrows of the wheat-field.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q1" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> The earth is completely riddled with closely packed egg-holes, like a beehive&#x27;s comb.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q1" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> The soil has turned sweet and rich from the grasshoppers.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q1" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> The ground has cracked into large dry boulders.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q1" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Bees have built nests in the furrows of the wheat-field.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Figurative Language &amp; Vocabulary in Context</p><p>Why it is correct: Pa immediately explains the metaphor: &#x27;you’ll see the pits where the eggs are buried... You can’t put your finger down between them... There’s eight or ten holes to the square foot&#x27; (Paragraphs [4], [6]). Like a honeycomb, the earth is densely perforated with holes.</p>
 <p>Why other choices are incorrect: (B) and (D) misread the metaphor literally as honey or bees. (C) describes dry boulders, not small, closely packed pits.</p></div>
 </section>
 <section class="q" data-answer="C">
 <p class="stem">2. Why does Laura feel immediately alarmed in paragraph 2 even before Pa speaks to her?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q2" value="A"> <strong>(A)</strong> She hears Ma crying inside the house before Pa arrives.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q2" value="B"> <strong>(B)</strong> The grasshoppers have returned in a dark cloud over the stable.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q2" value="C"> <strong>(C)</strong> Pa lifts the plough out of the furrow in the middle of the morning and does not smile at her.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q2" value="D"> <strong>(D)</strong> She sees Sam and David running loose across the prairie without their harness.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q2" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She hears Ma crying inside the house before Pa arrives.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q2" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> The grasshoppers have returned in a dark cloud over the stable.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q2" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Pa lifts the plough out of the furrow in the middle of the morning and does not smile at her.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q2" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She sees Sam and David running loose across the prairie without their harness.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Inference &amp; Close Reading</p><p>Why it is correct: Laura knows that &#x27;only something dreadful would make Pa stop work in the middle of the morning&#x27; (Paragraph [2])—and his silence and lack of a smile confirm her fear.</p>
 <p>Why other choices are incorrect: (D) Pa drives Sam and David to the stable and hangs up their harness. (A) Ma asks what is the matter only after Pa enters (Paragraph [3]). (B) The grasshoppers are already on the ground laying eggs.</p></div>
 </section>
 <section class="q" data-answer="B">
 <p class="stem">3. How does Pa&#x27;s mood shift between paragraph 10 and paragraph 13?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q3" value="A"> <strong>(A)</strong> From anger at Mr. Nelson to relief that the winter is coming</label>
-<label class="opt" data-letter="B"><input type="radio" name="q3" value="B"> <strong>(B)</strong> From momentary defeat (&#x27;I don&#x27;t know&#x27;) to fierce, determined defiance</label>
-<label class="opt" data-letter="C"><input type="radio" name="q3" value="C"> <strong>(C)</strong> From sadness over leaving his family to excitement about buying new horses</label>
-<label class="opt" data-letter="D"><input type="radio" name="q3" value="D"> <strong>(D)</strong> From calm confidence to total despair</label>
+<label class="opt" data-letter="A"><input type="radio" name="q3" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> From anger at Mr. Nelson to relief that the winter is coming</label>
+<label class="opt" data-letter="B"><input type="radio" name="q3" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> From momentary defeat (&#x27;I don&#x27;t know&#x27;) to fierce, determined defiance</label>
+<label class="opt" data-letter="C"><input type="radio" name="q3" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> From sadness over leaving his family to excitement about buying new horses</label>
+<label class="opt" data-letter="D"><input type="radio" name="q3" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> From calm confidence to total despair</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Character Arc &amp; Tone Shift</p><p>Why it is correct: In Paragraph [10], Pa slumps on a bench and admits, &#x27;I don&#x27;t know.&#x27; Then in Paragraphs [12]–[13], he straightens up, his eyes brighten with a &#x27;fierce light,&#x27; and he declares, &#x27;No pesky mess of grasshoppers can beat us!&#x27;</p>
 <p>Why other choices are incorrect: (D) reverses the direction of the shift. (A) and (C) are not supported by the passage.</p></div>
 </section>
 <section class="q" data-answer="D">
 <p class="stem">4. Why does Mary back down the ladder &#x27;without a sound&#x27; and stand close beside Laura against the wall (paragraph 11)?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q4" value="A"> <strong>(A)</strong> She is trying to sneak out of the house without doing her chores.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q4" value="B"> <strong>(B)</strong> She wants to hear Pa&#x27;s fiddle music from downstairs.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q4" value="C"> <strong>(C)</strong> She is angry at Laura for bringing a grasshopper egg pod into the house.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q4" value="D"> <strong>(D)</strong> She senses the gravity of the crisis and quietly seeks comfort beside her sister without adding to her parents&#x27; distress.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q4" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She is trying to sneak out of the house without doing her chores.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q4" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She wants to hear Pa&#x27;s fiddle music from downstairs.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q4" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She is angry at Laura for bringing a grasshopper egg pod into the house.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q4" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She senses the gravity of the crisis and quietly seeks comfort beside her sister without adding to her parents&#x27; distress.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Inference &amp; Character Behavior</p><p>Why it is correct: Hearing Pa say &#x27;I don&#x27;t know&#x27; and seeing Ma drop helplessly in a chair, Mary looks &#x27;anxiously at Laura&#x27; and silently moves beside her, showing quiet solidarity and fear without interrupting her parents.</p>
 <p>Why other choices are incorrect: (A), (C), and (B) are unsupported by the text.</p></div>
 </section>
 <section class="q" data-answer="C">
 <p class="stem">5. In paragraph 23, what does Pa&#x27;s brief glance at his &#x27;old patched boots&#x27; reveal?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q5" value="A"> <strong>(A)</strong> He expects to find a job less than ten miles from home.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q5" value="B"> <strong>(B)</strong> He plans to stop at the store in town and buy new boots before leaving.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q5" value="C"> <strong>(C)</strong> He secretly worries whether his worn-out boots will survive a 200-mile walk, even though he speaks cheerfully to protect his family.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q5" value="D"> <strong>(D)</strong> He is proud that his boots look better than Mr. Nelson&#x27;s.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q5" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> He expects to find a job less than ten miles from home.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q5" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> He plans to stop at the store in town and buy new boots before leaving.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q5" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> He secretly worries whether his worn-out boots will survive a 200-mile walk, even though he speaks cheerfully to protect his family.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q5" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> He is proud that his boots look better than Mr. Nelson&#x27;s.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Subtext &amp; Character Depth</p><p>Why it is correct: Out loud, Pa minimizes the journey (&#x27;Shucks! What&#x27;s a couple of hundred miles?&#x27;), but his glance at his old patched boots reveals his unspoken worry—which Laura perceives immediately (Paragraph [23]).</p>
 <p>Why other choices are incorrect: (D) His boots are old and patched, not a point of pride. (B) He cannot afford new boots yet. (A) He knows he must walk beyond the hundred-mile grasshopper zone (Paragraph [21]).</p></div>
 </section>
 <section class="q" data-answer="D">
 <p class="stem">6. Why does Pa insist he must leave &#x27;tomorrow morning&#x27; and &#x27;get there quick&#x27; (paragraphs 18, 21)?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q6" value="A"> <strong>(A)</strong> A blizzard is forecast to hit Plum Creek within two days.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q6" value="B"> <strong>(B)</strong> He needs to catch a train in town before noon.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q6" value="C"> <strong>(C)</strong> Ma insists he leave before the girls finish their supper.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q6" value="D"> <strong>(D)</strong> All the ruined farmers in the West are competing for the same harvest jobs further east.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q6" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> A blizzard is forecast to hit Plum Creek within two days.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q6" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> He needs to catch a train in town before noon.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q6" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Ma insists he leave before the girls finish their supper.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q6" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> All the ruined farmers in the West are competing for the same harvest jobs further east.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Detail &amp; Economic Context</p><p>Why it is correct: Paragraph [21] states: &#x27;It’s the only chance to get a job, and all the men in the West are heading for those jobs. I’ve got to get there quick.&#x27;</p>
 <p>Why other choices are incorrect: (A) It is summer/early harvest, not blizzard season. (C) Ma cries &#x27;Oh, Charles! No!&#x27; when she hears he is leaving. (B) Pa is walking, not taking a train.</p></div>
 </section>
 <div class="controls">
-<button type="button" onclick="checkAnswers()">Check answers</button>
 <button type="button" class="secondary" onclick="resetQuiz()">Retry / reset</button>
-<span id="score" role="status"></span>
+<span id="final-score" role="status"></span>
 </div>
 </div>
-<footer>On the Banks of Plum Creek — ISEE Middle Level intensive reading practice, Chapter 26 of 41.<br>M2 Education · Teacher Elise</footer>
+<footer>On the Banks of Plum Creek by Laura Ingalls Wilder — ISEE Middle Level intensive reading practice, Chapter 26 of 41.<br>M2 Education · Teacher Elise</footer>
 </div><script>
-function checkAnswers(){
-  var qs=document.querySelectorAll('.q');var score=0;
-  qs.forEach(function(q){
-    var ans=q.getAttribute('data-answer');
-    var sel=q.querySelector('input[type=radio]:checked');
-    var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
-    q.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-    var correctLabel=q.querySelector('label.opt[data-letter="'+ans+'"]');
-    if(correctLabel)correctLabel.classList.add('correct');
-    if(sel&&sel.value===ans){score++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
-    else{
-      if(sel){var sl=q.querySelector('label.opt[data-letter="'+sel.value+'"]');if(sl)sl.classList.add('incorrect');
-        verdict.textContent='\u2717 Incorrect \u2014 you chose ('+sel.value+'); correct answer is ('+ans+')';}
-      else{verdict.textContent='\u2717 Not answered \u2014 correct answer is ('+ans+')';}
-      verdict.className='verdict bad';
-    }
-    fb.classList.add('show');
-  });
-  document.getElementById('score').textContent='Score: '+score+' / '+qs.length;
-  document.getElementById('score').scrollIntoView({behavior:'smooth',block:'center'});
+var answeredCount=0;var scoreCount=0;var exerciseStarted=false;
+function totalQuestions(){return document.querySelectorAll('.q').length;}
+function studentLabel(){
+  var n=document.getElementById('student-name').value.trim();
+  var c=document.getElementById('student-class').value.trim();
+  return n+(c?' ('+c+')':'');
 }
-function resetQuiz(){
-  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;});
-  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
-  document.getElementById('score').textContent='';
-  window.scrollTo({top:0,behavior:'smooth'});
+function updateScore(){
+  var total=totalQuestions();
+  var text='Score: '+scoreCount+' / '+total+' \u00b7 Answered: '+answeredCount+'/'+total;
+  document.getElementById('score').textContent=text;
+  var fin=document.getElementById('final-score');
+  if(answeredCount===total&&total>0){fin.textContent=studentLabel()+' \u2014 Score: '+scoreCount+' / '+total;}
+  else{fin.textContent=text;}
 }
-
-document.getElementById("startBtn").onclick = function(){
-  var name = document.getElementById("studentName").value.trim();
-  var cls = document.getElementById("studentClass").value.trim();
-  if (!name || !cls) {
-    document.getElementById("startError").style.display = "block";
+function startExercise(){
+  var name=document.getElementById('student-name');
+  var cls=document.getElementById('student-class');
+  var err=document.getElementById('start-error');
+  if(!name.value.trim()||!cls.value.trim()){
+    err.textContent='Please enter your name and class before starting.';
+    err.classList.add('show');
+    (!name.value.trim()?name:cls).focus();
     return;
   }
-  document.getElementById("studentLine").textContent = name + " · " + cls;
-  document.getElementById("studentCard").classList.add("hidden");
-  document.getElementById("quizArea").classList.remove("hidden");
-  window.scrollTo(0, 0);
-};
+  err.classList.remove('show');
+  exerciseStarted=true;
+  document.getElementById('start-card').style.display='none';
+  document.getElementById('exercise').hidden=false;
+  document.getElementById('student-line').textContent=studentLabel();
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function startOnEnter(event){if(event.key==='Enter'){event.preventDefault();startExercise();}}
+function answerQuestion(input){
+  if(!exerciseStarted)return;
+  var q=input.closest('.q');
+  if(!q||q.getAttribute('data-done')==='1')return;
+  q.setAttribute('data-done','1');
+  var ans=q.getAttribute('data-answer');
+  var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
+  q.querySelectorAll('label.opt').forEach(function(l){
+    l.classList.add('locked');
+    if(l.getAttribute('data-letter')===ans)l.classList.add('correct');
+  });
+  q.querySelectorAll('input[type=radio]').forEach(function(r){r.disabled=true;});
+  answeredCount++;
+  if(input.value===ans){scoreCount++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
+  else{
+    var chosen=q.querySelector('label.opt[data-letter="'+input.value+'"]');
+    if(chosen)chosen.classList.add('incorrect');
+    verdict.textContent='\u2717 Incorrect \u2014 you chose ('+input.value+'); correct answer is ('+ans+')';
+    verdict.className='verdict bad';
+  }
+  fb.classList.add('show');
+  updateScore();
+}
+function resetQuiz(){
+  answeredCount=0;scoreCount=0;
+  document.querySelectorAll('.q').forEach(function(q){q.removeAttribute('data-done');});
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;r.disabled=false;});
+  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect','locked');});
+  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
 </script></body></html>

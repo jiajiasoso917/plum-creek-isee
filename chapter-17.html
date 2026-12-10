@@ -33,29 +33,38 @@ button.secondary{background:#fff;color:var(--accent);border:1px solid var(--acce
 .card .name{font-size:19px;font-weight:bold;margin:4px 0}
 .card .meta{font-size:14px;color:#666;font-family:Helvetica,Arial,sans-serif}
 footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,sans-serif}
-
-.hidden{display:none}
-#studentCard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
-#studentCard h2{margin-top:0}
-#studentCard label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:12px 0 4px}
-#studentCard input[type=text]{width:100%;max-width:340px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:Georgia,'Times New Roman',serif}
-#studentCard button{margin-top:16px}
-#studentLine{font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:0 0 4px}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 6px;font-weight:bold}
+.meta-line{text-align:center;color:#666;font-family:Helvetica,Arial,sans-serif;font-size:15px;margin:0 0 18px}
+.start-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:28px 0;font-family:Helvetica,Arial,sans-serif}
+.start-card h2{border:0;margin:0 0 18px;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.start-card label{display:block;font-weight:bold;margin:14px 0 6px}
+.start-card input[type=text]{width:100%;font-size:17px;padding:13px 15px;border:1px solid var(--line);border-radius:9px;font-family:inherit;background:#fff;color:var(--ink)}
+.start-card button{margin-top:22px}
+.start-error{display:none;color:var(--bad);font-weight:bold;margin:14px 0 0}
+.start-error.show{display:block}
+.student-line{font-family:Helvetica,Arial,sans-serif;font-weight:bold;color:var(--accent2);margin:24px 0 0}
+label.opt.locked{cursor:default}
+label.opt.locked:hover{border-color:var(--line)}
+label.opt.correct:hover{border-color:var(--good)}
+label.opt.incorrect:hover{border-color:var(--bad)}
 </style></head><body><div class="wrap">
-<h1>Intensive Reading Comprehension: Chapter 17</h1>
+<p class="kicker">M2 Education · Teacher Elise · ISEE Middle Level</p>
+<h1>Reading Comprehension Exercise: On the Banks of Plum Creek</h1>
+<p class="subtitle">Intensive Reading Comprehension: Chapter 17 — Moving In</p>
+<p class="meta-line">Chapter 17 · Laura Ingalls Wilder · 6 questions</p>
 <p class="subtitle">On the Banks of Plum Creek by Laura Ingalls Wilder  |  ISEE Middle Level (Difficult)</p>
-<div class="directions">Directions: Read the following extract from Chapter 17 (&quot;Moving In&quot;) carefully. Each paragraph is numbered for reference. Then answer the six ISEE Middle Level comprehension questions that follow by selecting the single best choice.</div>
-<div id="studentCard">
+<div class="directions">Directions: Read the following extract from Chapter 17 (&quot;Moving In&quot;) carefully. Each paragraph is numbered for reference. Then answer the six ISEE Middle Level comprehension questions that follow by selecting the single best choice. Click any option (A–D) for immediate answer verification and a full explanation. Your score updates as you progress.</div>
+<div class="start-card" id="start-card">
 <h2>Start the exercise</h2>
-<label for="studentName">Name</label>
-<input type="text" id="studentName" placeholder="Your name">
-<label for="studentClass">Class</label>
-<input type="text" id="studentClass" placeholder="Your class">
-<button id="startBtn" type="button">Start reading</button>
-<p id="startError" style="color:var(--bad);font-family:Helvetica,Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+<label for="student-name">Name</label>
+<input type="text" id="student-name" placeholder="Your name" autocomplete="name" onkeydown="startOnEnter(event)">
+<label for="student-class">Class</label>
+<input type="text" id="student-class" placeholder="Your class" onkeydown="startOnEnter(event)">
+<p class="start-error" id="start-error" role="alert"></p>
+<button type="button" onclick="startExercise()">Start reading</button>
 </div>
-<div id="quizArea" class="hidden">
-<p id="studentLine"></p>
+<div id="exercise" hidden>
+<p class="student-line"><span id="student-line"></span> · <span id="score" role="status"></span></p>
 <h2>Part I: Reading Passage — &quot;Moving In&quot;</h2>
 <div class="passage">
 <p>[1]  The house was beautiful when Ma had finished. The pure-white curtains were looped back on each side of the clear glass windows. Between those pink-edged, snowy curtains the sunshine streamed in. The walls were all clean, piny-smelling boards, with the skeleton of the house against them, and the ladder going up to the attic. The cookstove and its stovepipe were glossy black, and in that corner were the starry shelves.</p>
@@ -71,99 +80,123 @@ footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,san
 <h2>Part II: Comprehension Questions (ISEE Middle Level)</h2>
 <section class="q" data-answer="B">
 <p class="stem">1. What is the symbolic significance of the little china shepherdess in paragraphs 3 and 4?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q1" value="A"> <strong>(A)</strong> She serves as a warning that delicate things can easily break on the frontier.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q1" value="B"> <strong>(B)</strong> She represents continuity, warmth, and the endurance of home across all the family&#x27;s travels.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q1" value="C"> <strong>(C)</strong> She reminds Laura of how much she misses her old friends in Wisconsin.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q1" value="D"> <strong>(D)</strong> She represents the family&#x27;s wealth and ability to buy expensive town decorations.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q1" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She serves as a warning that delicate things can easily break on the frontier.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q1" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She represents continuity, warmth, and the endurance of home across all the family&#x27;s travels.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q1" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She reminds Laura of how much she misses her old friends in Wisconsin.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q1" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She represents the family&#x27;s wealth and ability to buy expensive town decorations.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Symbolism &amp; Theme</p><p>The passage traces the shepherdess from the Big Woods to Indian Territory to Plum Creek, noting she is &#x27;not broken... not nicked nor even scratched&#x27; and still &#x27;smiling the same smile.&#x27; Putting her on Pa&#x27;s carved bracket officially transforms the new building into the Ingalls home.</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">2. In paragraph 1, what are &quot;the starry shelves&quot;?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q2" value="A"> <strong>(A)</strong> Shelves lined with brown wrapping paper into which Ma and the girls cut star patterns</label>
-<label class="opt" data-letter="B"><input type="radio" name="q2" value="B"> <strong>(B)</strong> High shelves near the attic roof where the girls could see the night sky</label>
-<label class="opt" data-letter="C"><input type="radio" name="q2" value="C"> <strong>(C)</strong> Shelves made from leftover attic boards shaped like stars</label>
-<label class="opt" data-letter="D"><input type="radio" name="q2" value="D"> <strong>(D)</strong> Shelves painted dark blue with yellow stars by Pa</label>
+<label class="opt" data-letter="A"><input type="radio" name="q2" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Shelves lined with brown wrapping paper into which Ma and the girls cut star patterns</label>
+<label class="opt" data-letter="B"><input type="radio" name="q2" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> High shelves near the attic roof where the girls could see the night sky</label>
+<label class="opt" data-letter="C"><input type="radio" name="q2" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Shelves made from leftover attic boards shaped like stars</label>
+<label class="opt" data-letter="D"><input type="radio" name="q2" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Shelves painted dark blue with yellow stars by Pa</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Context &amp; Recall</p><p>Earlier in Chapter 17, Ma and the girls cut rows of stars out of brown wrapping-paper strips to line the shelves behind the stove; &#x27;the starry shelves&#x27; refers to that homemade decoration.</p></div>
 </section>
 <section class="q" data-answer="D">
 <p class="stem">3. Why does Laura have trouble staying asleep at first in her new attic room (paragraph 6)?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q3" value="A"> <strong>(A)</strong> She is cold because there are no curtains on the attic windows.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q3" value="B"> <strong>(B)</strong> She is frightened by the dark shadows of the rafters overhead.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q3" value="C"> <strong>(C)</strong> She is worried that Jack will run away if he cannot sleep beside her.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q3" value="D"> <strong>(D)</strong> She is unaccustomed to the quietness of the knoll without the constant sound of the creek.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q3" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She is cold because there are no curtains on the attic windows.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q3" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She is frightened by the dark shadows of the rafters overhead.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q3" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She is worried that Jack will run away if he cannot sleep beside her.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q3" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She is unaccustomed to the quietness of the knoll without the constant sound of the creek.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Explicit Cause &amp; Effect</p><p>Paragraph 6 states directly: &#x27;The new house was so still. She missed the sound of the creek singing to her in her sleep. The stillness kept waking her.&#x27;</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">4. In paragraph 7, why does Laura mistake the rain for &quot;thousands of little animals scampering on the roof&quot;?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q4" value="A"> <strong>(A)</strong> Having lived in an earth-covered dugout, she had forgotten what rain sounds like on a wooden roof.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q4" value="B"> <strong>(B)</strong> Mice and squirrels often nested in the shingles of new board houses.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q4" value="C"> <strong>(C)</strong> She was half-asleep and dreaming about the animals on Noah&#x27;s ark.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q4" value="D"> <strong>(D)</strong> The rain was actually hailstones bouncing off the stovepipe.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q4" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Having lived in an earth-covered dugout, she had forgotten what rain sounds like on a wooden roof.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q4" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> Mice and squirrels often nested in the shingles of new board houses.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q4" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She was half-asleep and dreaming about the animals on Noah&#x27;s ark.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q4" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> The rain was actually hailstones bouncing off the stovepipe.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Inference &amp; Contrast</p><p>Paragraph 8 explains: &#x27;Laura had not heard rain pattering on the roof for so long that she had forgotten the sound of it. In the dugout she could not hear rain, there was so much earth and grass above her.&#x27;</p></div>
 </section>
 <section class="q" data-answer="D">
 <p class="stem">5. Which detail in paragraph 5 reveals Laura&#x27;s strong attachment to her dog Jack?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q5" value="A"> <strong>(A)</strong> She keeps her paper dolls in a special treasure box.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q5" value="B"> <strong>(B)</strong> She hangs her dress neatly on a nail behind the curtain.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q5" value="C"> <strong>(C)</strong> She wishes there were white curtains for the attic windows.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q5" value="D"> <strong>(D)</strong> She feels that the only flaw in her wonderful new room is that Jack cannot climb the ladder.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q5" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She keeps her paper dolls in a special treasure box.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q5" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She hangs her dress neatly on a nail behind the curtain.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q5" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She wishes there were white curtains for the attic windows.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q5" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She feels that the only flaw in her wonderful new room is that Jack cannot climb the ladder.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Character Detail</p><p>The final sentence of paragraph 5 notes: &#x27;The single thing wrong with that room was that Jack could not climb up the ladder.&#x27;</p></div>
 </section>
 <section class="q" data-answer="C">
 <p class="stem">6. How does the ending of the passage (paragraphs 8–9) bring closure to Laura&#x27;s restlessness?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q6" value="A"> <strong>(A)</strong> The rain stops quickly, allowing Laura to see the stars through the window.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q6" value="B"> <strong>(B)</strong> Laura climbs back down the ladder to sleep beside Jack in the living room.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q6" value="C"> <strong>(C)</strong> The pitter-patter of rain replaces the creek&#x27;s song with a new, comforting sound of home.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q6" value="D"> <strong>(D)</strong> Pa plays his fiddle downstairs until both girls fall asleep.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q6" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> The rain stops quickly, allowing Laura to see the stars through the window.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q6" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> Laura climbs back down the ladder to sleep beside Jack in the living room.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q6" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> The pitter-patter of rain replaces the creek&#x27;s song with a new, comforting sound of home.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q6" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Pa plays his fiddle downstairs until both girls fall asleep.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Narrative Resolution</p><p>The stillness that kept Laura awake is gently broken by the &#x27;pitter-pat-patter of rain on the roof,&#x27; which makes her happy and lulls her back to sleep.</p></div>
 </section>
 <div class="controls">
-<button type="button" onclick="checkAnswers()">Check answers</button>
 <button type="button" class="secondary" onclick="resetQuiz()">Retry / reset</button>
-<span id="score" role="status"></span>
+<span id="final-score" role="status"></span>
 </div>
 </div>
-<footer>On the Banks of Plum Creek — ISEE Middle Level intensive reading practice, Chapter 17 of 41.<br>M2 Education · Teacher Elise</footer>
+<footer>On the Banks of Plum Creek by Laura Ingalls Wilder — ISEE Middle Level intensive reading practice, Chapter 17 of 41.<br>M2 Education · Teacher Elise</footer>
 </div><script>
-function checkAnswers(){
-  var qs=document.querySelectorAll('.q');var score=0;
-  qs.forEach(function(q){
-    var ans=q.getAttribute('data-answer');
-    var sel=q.querySelector('input[type=radio]:checked');
-    var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
-    q.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-    var correctLabel=q.querySelector('label.opt[data-letter="'+ans+'"]');
-    if(correctLabel)correctLabel.classList.add('correct');
-    if(sel&&sel.value===ans){score++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
-    else{
-      if(sel){var sl=q.querySelector('label.opt[data-letter="'+sel.value+'"]');if(sl)sl.classList.add('incorrect');
-        verdict.textContent='\u2717 Incorrect \u2014 you chose ('+sel.value+'); correct answer is ('+ans+')';}
-      else{verdict.textContent='\u2717 Not answered \u2014 correct answer is ('+ans+')';}
-      verdict.className='verdict bad';
-    }
-    fb.classList.add('show');
-  });
-  document.getElementById('score').textContent='Score: '+score+' / '+qs.length;
-  document.getElementById('score').scrollIntoView({behavior:'smooth',block:'center'});
+var answeredCount=0;var scoreCount=0;var exerciseStarted=false;
+function totalQuestions(){return document.querySelectorAll('.q').length;}
+function studentLabel(){
+  var n=document.getElementById('student-name').value.trim();
+  var c=document.getElementById('student-class').value.trim();
+  return n+(c?' ('+c+')':'');
 }
-function resetQuiz(){
-  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;});
-  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
-  document.getElementById('score').textContent='';
-  window.scrollTo({top:0,behavior:'smooth'});
+function updateScore(){
+  var total=totalQuestions();
+  var text='Score: '+scoreCount+' / '+total+' \u00b7 Answered: '+answeredCount+'/'+total;
+  document.getElementById('score').textContent=text;
+  var fin=document.getElementById('final-score');
+  if(answeredCount===total&&total>0){fin.textContent=studentLabel()+' \u2014 Score: '+scoreCount+' / '+total;}
+  else{fin.textContent=text;}
 }
-
-document.getElementById("startBtn").onclick = function(){
-  var name = document.getElementById("studentName").value.trim();
-  var cls = document.getElementById("studentClass").value.trim();
-  if (!name || !cls) {
-    document.getElementById("startError").style.display = "block";
+function startExercise(){
+  var name=document.getElementById('student-name');
+  var cls=document.getElementById('student-class');
+  var err=document.getElementById('start-error');
+  if(!name.value.trim()||!cls.value.trim()){
+    err.textContent='Please enter your name and class before starting.';
+    err.classList.add('show');
+    (!name.value.trim()?name:cls).focus();
     return;
   }
-  document.getElementById("studentLine").textContent = name + " · " + cls;
-  document.getElementById("studentCard").classList.add("hidden");
-  document.getElementById("quizArea").classList.remove("hidden");
-  window.scrollTo(0, 0);
-};
+  err.classList.remove('show');
+  exerciseStarted=true;
+  document.getElementById('start-card').style.display='none';
+  document.getElementById('exercise').hidden=false;
+  document.getElementById('student-line').textContent=studentLabel();
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function startOnEnter(event){if(event.key==='Enter'){event.preventDefault();startExercise();}}
+function answerQuestion(input){
+  if(!exerciseStarted)return;
+  var q=input.closest('.q');
+  if(!q||q.getAttribute('data-done')==='1')return;
+  q.setAttribute('data-done','1');
+  var ans=q.getAttribute('data-answer');
+  var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
+  q.querySelectorAll('label.opt').forEach(function(l){
+    l.classList.add('locked');
+    if(l.getAttribute('data-letter')===ans)l.classList.add('correct');
+  });
+  q.querySelectorAll('input[type=radio]').forEach(function(r){r.disabled=true;});
+  answeredCount++;
+  if(input.value===ans){scoreCount++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
+  else{
+    var chosen=q.querySelector('label.opt[data-letter="'+input.value+'"]');
+    if(chosen)chosen.classList.add('incorrect');
+    verdict.textContent='\u2717 Incorrect \u2014 you chose ('+input.value+'); correct answer is ('+ans+')';
+    verdict.className='verdict bad';
+  }
+  fb.classList.add('show');
+  updateScore();
+}
+function resetQuiz(){
+  answeredCount=0;scoreCount=0;
+  document.querySelectorAll('.q').forEach(function(q){q.removeAttribute('data-done');});
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;r.disabled=false;});
+  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect','locked');});
+  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
 </script></body></html>

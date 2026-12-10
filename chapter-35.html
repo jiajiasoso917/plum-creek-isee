@@ -33,29 +33,38 @@ button.secondary{background:#fff;color:var(--accent);border:1px solid var(--acce
 .card .name{font-size:19px;font-weight:bold;margin:4px 0}
 .card .meta{font-size:14px;color:#666;font-family:Helvetica,Arial,sans-serif}
 footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,sans-serif}
-
-.hidden{display:none}
-#studentCard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
-#studentCard h2{margin-top:0}
-#studentCard label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:12px 0 4px}
-#studentCard input[type=text]{width:100%;max-width:340px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:Georgia,'Times New Roman',serif}
-#studentCard button{margin-top:16px}
-#studentLine{font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:0 0 4px}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 6px;font-weight:bold}
+.meta-line{text-align:center;color:#666;font-family:Helvetica,Arial,sans-serif;font-size:15px;margin:0 0 18px}
+.start-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:28px 0;font-family:Helvetica,Arial,sans-serif}
+.start-card h2{border:0;margin:0 0 18px;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.start-card label{display:block;font-weight:bold;margin:14px 0 6px}
+.start-card input[type=text]{width:100%;font-size:17px;padding:13px 15px;border:1px solid var(--line);border-radius:9px;font-family:inherit;background:#fff;color:var(--ink)}
+.start-card button{margin-top:22px}
+.start-error{display:none;color:var(--bad);font-weight:bold;margin:14px 0 0}
+.start-error.show{display:block}
+.student-line{font-family:Helvetica,Arial,sans-serif;font-weight:bold;color:var(--accent2);margin:24px 0 0}
+label.opt.locked{cursor:default}
+label.opt.locked:hover{border-color:var(--line)}
+label.opt.correct:hover{border-color:var(--good)}
+label.opt.incorrect:hover{border-color:var(--bad)}
 </style></head><body><div class="wrap">
-<h1>Intensive Reading Comprehension: Chapter 35</h1>
+<p class="kicker">M2 Education · Teacher Elise · ISEE Middle Level</p>
+<h1>Reading Comprehension Exercise: On the Banks of Plum Creek</h1>
+<p class="subtitle">Intensive Reading Comprehension: Chapter 35 — Keeping House</p>
+<p class="meta-line">Chapter 35 · Laura Ingalls Wilder · 6 questions</p>
 <p class="subtitle">On the Banks of Plum Creek by Laura Ingalls Wilder  |  ISEE Middle Level (Difficult)</p>
-<div class="directions">Directions: Read the following extract from Chapter 35 (“Keeping House”) carefully. Answer the six ISEE Middle Level comprehension questions that follow by selecting the single best choice (A, B, C, or D) based solely on the passage.</div>
-<div id="studentCard">
+<div class="directions">Directions: Read the following extract from Chapter 35 (“Keeping House”) carefully. Answer the six ISEE Middle Level comprehension questions that follow by selecting the single best choice (A, B, C, or D) based solely on the passage. Click any option (A–D) for immediate answer verification and a full explanation. Your score updates as you progress.</div>
+<div class="start-card" id="start-card">
 <h2>Start the exercise</h2>
-<label for="studentName">Name</label>
-<input type="text" id="studentName" placeholder="Your name">
-<label for="studentClass">Class</label>
-<input type="text" id="studentClass" placeholder="Your class">
-<button id="startBtn" type="button">Start reading</button>
-<p id="startError" style="color:var(--bad);font-family:Helvetica,Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+<label for="student-name">Name</label>
+<input type="text" id="student-name" placeholder="Your name" autocomplete="name" onkeydown="startOnEnter(event)">
+<label for="student-class">Class</label>
+<input type="text" id="student-class" placeholder="Your class" onkeydown="startOnEnter(event)">
+<p class="start-error" id="start-error" role="alert"></p>
+<button type="button" onclick="startExercise()">Start reading</button>
 </div>
-<div id="quizArea" class="hidden">
-<p id="studentLine"></p>
+<div id="exercise" hidden>
+<p class="student-line"><span id="student-line"></span> · <span id="score" role="status"></span></p>
 <h2>Part I: Reading Passage — “Keeping House”</h2>
 <div class="passage">
 <p>[1]  In the middle of the morning Pa came to the house. “Let’s have an early dinner and take a walk to town this afternoon,” he said to Ma. “This is too nice a day for you to stay indoors.”</p>
@@ -77,105 +86,129 @@ footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,san
 <h2>Part II: Comprehension Questions (ISEE Middle Level)</h2>
 <section class="q" data-answer="B">
 <p class="stem">1. What is the central dilemma Mary and Laura face when they see the dark cloud in paragraphs 5–8?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q1" value="A"> <strong>(A)</strong> Whether to let Jack sleep outside or bring him into the house.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q1" value="B"> <strong>(B)</strong> Whether to obey Ma’s strict rule to stay indoors or go outside into the rising storm to fill the empty woodbox.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q1" value="C"> <strong>(C)</strong> Whether to teach Carrie her letters or play keeping house.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q1" value="D"> <strong>(D)</strong> Whether to walk to town to meet Pa and Ma or wait inside.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q1" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Whether to let Jack sleep outside or bring him into the house.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q1" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> Whether to obey Ma’s strict rule to stay indoors or go outside into the rising storm to fill the empty woodbox.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q1" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Whether to teach Carrie her letters or play keeping house.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q1" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Whether to walk to town to meet Pa and Ma or wait inside.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Central Conflict</p><p>Explanation: Mary reminds Laura that &#x27;Ma told us to stay in the house if it stormed&#x27; ([7]), while Laura insists they must bring in wood before the blizzard traps them ([8]).</p>
 <p>Why others are incorrect: (D) and (A) are not considered; (C) occurred earlier during the quiet afternoon.</p></div>
 </section>
 <section class="q" data-answer="D">
 <p class="stem">2. Why does Jack behave restlessly and “almost howl” in paragraph 4?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q2" value="A"> <strong>(A)</strong> He is angry that Ma and Pa left him behind.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q2" value="B"> <strong>(B)</strong> He is hungry because the girls forgot to feed him dinner.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q2" value="C"> <strong>(C)</strong> He wants to chase rabbits on the prairie.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q2" value="D"> <strong>(D)</strong> He senses the approaching blizzard before the girls recognize the danger.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q2" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> He is angry that Ma and Pa left him behind.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q2" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> He is hungry because the girls forgot to feed him dinner.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q2" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> He wants to chase rabbits on the prairie.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q2" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> He senses the approaching blizzard before the girls recognize the danger.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Inference &amp; Animal Instinct</p><p>Explanation: Jack paces, looks earnestly at Laura, and pulls her back on the doorstep right before she notices the dark sunshine and the rolling north-west cloud ([4]-[5]).</p>
 <p>Why others are incorrect: (B), (C), and (A) ignore the immediate weather shift that follows.</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">3. How does baby Carrie contribute during the emergency in paragraph 10?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q3" value="A"> <strong>(A)</strong> She opens and shuts the door for Mary and Laura so their arms can stay full of wood and cold air is kept out.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q3" value="B"> <strong>(B)</strong> She builds a fire in the cookstove by herself.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q3" value="C"> <strong>(C)</strong> She watches the road from the window to spot Pa and Ma.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q3" value="D"> <strong>(D)</strong> She carries small sticks of wood from the woodpile.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q3" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She opens and shuts the door for Mary and Laura so their arms can stay full of wood and cold air is kept out.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q3" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She builds a fire in the cookstove by herself.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q3" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She watches the road from the window to spot Pa and Ma.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q3" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She carries small sticks of wood from the woodpile.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Supporting Detail</p><p>Explanation: Paragraph 10 states directly that &#x27;Carrie opened the door when they came to it, and shut it behind them,&#x27; enabling them to haul wood much faster.</p>
 <p>Why others are incorrect: (D) and (B) are false; (C) happens only at the very end ([11]) after the woodpile is gone.</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">4. Why do Pa and Ma forgive the girls for disobeying in paragraphs 13–14?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q4" value="A"> <strong>(A)</strong> Pa and Ma realize the girls acted out of practical foresight to keep the family from freezing, even if they overdid it.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q4" value="B"> <strong>(B)</strong> Mary convinced them that Laura forced her to go outside.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q4" value="C"> <strong>(C)</strong> Carrie took all the blame for opening the door.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q4" value="D"> <strong>(D)</strong> Pa and Ma were too exhausted from running to remember their own rule.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q4" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Pa and Ma realize the girls acted out of practical foresight to keep the family from freezing, even if they overdid it.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q4" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> Mary convinced them that Laura forced her to go outside.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q4" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Carrie took all the blame for opening the door.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q4" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Pa and Ma were too exhausted from running to remember their own rule.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Character Judgment &amp; Theme</p><p>Explanation: Paragraph 14 explains they were forgiven &#x27;because they had been wise to bring in wood, though perhaps not quite so much wood.&#x27;</p>
 <p>Why others are incorrect: (D), (C), and (B) contradict the text.</p></div>
 </section>
 <section class="q" data-answer="C">
 <p class="stem">5. In paragraph 15, what does the narrator’s reflection about growing old enough “not to make any mistakes” reveal about Laura’s perspective?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q5" value="A"> <strong>(A)</strong> Confidence that she already knows more than Ma and Pa.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q5" value="B"> <strong>(B)</strong> Relief that she will never have to haul firewood again.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q5" value="C"> <strong>(C)</strong> A childish belief that adulthood means never making errors and never having to answer to rules.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q5" value="D"> <strong>(D)</strong> A bitter wish to run away from home as soon as winter ends.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q5" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Confidence that she already knows more than Ma and Pa.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q5" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> Relief that she will never have to haul firewood again.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q5" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> A childish belief that adulthood means never making errors and never having to answer to rules.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q5" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> A bitter wish to run away from home as soon as winter ends.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Point of View &amp; Perspective</p><p>Explanation: Seeing it through eight-year-old Laura&#x27;s eyes, the narrator expresses the innocent assumption that grown-ups never make mistakes and therefore never need to obey anyone ([15]).</p>
 <p>Why others are incorrect: (D), (B), and (A) misread the gentle irony of Laura&#x27;s childhood thought.</p></div>
 </section>
 <section class="q" data-answer="D">
 <p class="stem">6. Which best describes the tone of paragraph 10–11 as the girls empty the woodpile?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q6" value="A"> <strong>(A)</strong> Leisurely and dreamy.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q6" value="B"> <strong>(B)</strong> Calm and scholarly.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q6" value="C"> <strong>(C)</strong> Comical and lighthearted.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q6" value="D"> <strong>(D)</strong> Urgent, breathless, and frantic.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q6" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Leisurely and dreamy.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q6" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> Calm and scholarly.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q6" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Comical and lighthearted.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q6" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Urgent, breathless, and frantic.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Tone &amp; Pacing</p><p>Explanation: Words like &#x27;stagger,&#x27; &#x27;frantically back and forth,&#x27; and &#x27;whirling blast&#x27; create a breathless, urgent pace until Pa and Ma burst in.</p>
 <p>Why others are incorrect: (A), (C), and (B) contradict the physical strain and urgency.</p></div>
 </section>
 <div class="controls">
-<button type="button" onclick="checkAnswers()">Check answers</button>
 <button type="button" class="secondary" onclick="resetQuiz()">Retry / reset</button>
-<span id="score" role="status"></span>
+<span id="final-score" role="status"></span>
 </div>
 </div>
-<footer>On the Banks of Plum Creek — ISEE Middle Level intensive reading practice, Chapter 35 of 41.<br>M2 Education · Teacher Elise</footer>
+<footer>On the Banks of Plum Creek by Laura Ingalls Wilder — ISEE Middle Level intensive reading practice, Chapter 35 of 41.<br>M2 Education · Teacher Elise</footer>
 </div><script>
-function checkAnswers(){
-  var qs=document.querySelectorAll('.q');var score=0;
-  qs.forEach(function(q){
-    var ans=q.getAttribute('data-answer');
-    var sel=q.querySelector('input[type=radio]:checked');
-    var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
-    q.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-    var correctLabel=q.querySelector('label.opt[data-letter="'+ans+'"]');
-    if(correctLabel)correctLabel.classList.add('correct');
-    if(sel&&sel.value===ans){score++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
-    else{
-      if(sel){var sl=q.querySelector('label.opt[data-letter="'+sel.value+'"]');if(sl)sl.classList.add('incorrect');
-        verdict.textContent='\u2717 Incorrect \u2014 you chose ('+sel.value+'); correct answer is ('+ans+')';}
-      else{verdict.textContent='\u2717 Not answered \u2014 correct answer is ('+ans+')';}
-      verdict.className='verdict bad';
-    }
-    fb.classList.add('show');
-  });
-  document.getElementById('score').textContent='Score: '+score+' / '+qs.length;
-  document.getElementById('score').scrollIntoView({behavior:'smooth',block:'center'});
+var answeredCount=0;var scoreCount=0;var exerciseStarted=false;
+function totalQuestions(){return document.querySelectorAll('.q').length;}
+function studentLabel(){
+  var n=document.getElementById('student-name').value.trim();
+  var c=document.getElementById('student-class').value.trim();
+  return n+(c?' ('+c+')':'');
 }
-function resetQuiz(){
-  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;});
-  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
-  document.getElementById('score').textContent='';
-  window.scrollTo({top:0,behavior:'smooth'});
+function updateScore(){
+  var total=totalQuestions();
+  var text='Score: '+scoreCount+' / '+total+' \u00b7 Answered: '+answeredCount+'/'+total;
+  document.getElementById('score').textContent=text;
+  var fin=document.getElementById('final-score');
+  if(answeredCount===total&&total>0){fin.textContent=studentLabel()+' \u2014 Score: '+scoreCount+' / '+total;}
+  else{fin.textContent=text;}
 }
-
-document.getElementById("startBtn").onclick = function(){
-  var name = document.getElementById("studentName").value.trim();
-  var cls = document.getElementById("studentClass").value.trim();
-  if (!name || !cls) {
-    document.getElementById("startError").style.display = "block";
+function startExercise(){
+  var name=document.getElementById('student-name');
+  var cls=document.getElementById('student-class');
+  var err=document.getElementById('start-error');
+  if(!name.value.trim()||!cls.value.trim()){
+    err.textContent='Please enter your name and class before starting.';
+    err.classList.add('show');
+    (!name.value.trim()?name:cls).focus();
     return;
   }
-  document.getElementById("studentLine").textContent = name + " · " + cls;
-  document.getElementById("studentCard").classList.add("hidden");
-  document.getElementById("quizArea").classList.remove("hidden");
-  window.scrollTo(0, 0);
-};
+  err.classList.remove('show');
+  exerciseStarted=true;
+  document.getElementById('start-card').style.display='none';
+  document.getElementById('exercise').hidden=false;
+  document.getElementById('student-line').textContent=studentLabel();
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function startOnEnter(event){if(event.key==='Enter'){event.preventDefault();startExercise();}}
+function answerQuestion(input){
+  if(!exerciseStarted)return;
+  var q=input.closest('.q');
+  if(!q||q.getAttribute('data-done')==='1')return;
+  q.setAttribute('data-done','1');
+  var ans=q.getAttribute('data-answer');
+  var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
+  q.querySelectorAll('label.opt').forEach(function(l){
+    l.classList.add('locked');
+    if(l.getAttribute('data-letter')===ans)l.classList.add('correct');
+  });
+  q.querySelectorAll('input[type=radio]').forEach(function(r){r.disabled=true;});
+  answeredCount++;
+  if(input.value===ans){scoreCount++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
+  else{
+    var chosen=q.querySelector('label.opt[data-letter="'+input.value+'"]');
+    if(chosen)chosen.classList.add('incorrect');
+    verdict.textContent='\u2717 Incorrect \u2014 you chose ('+input.value+'); correct answer is ('+ans+')';
+    verdict.className='verdict bad';
+  }
+  fb.classList.add('show');
+  updateScore();
+}
+function resetQuiz(){
+  answeredCount=0;scoreCount=0;
+  document.querySelectorAll('.q').forEach(function(q){q.removeAttribute('data-done');});
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;r.disabled=false;});
+  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect','locked');});
+  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
 </script></body></html>

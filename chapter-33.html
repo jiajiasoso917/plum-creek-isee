@@ -33,29 +33,38 @@ button.secondary{background:#fff;color:var(--accent);border:1px solid var(--acce
 .card .name{font-size:19px;font-weight:bold;margin:4px 0}
 .card .meta{font-size:14px;color:#666;font-family:Helvetica,Arial,sans-serif}
 footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,sans-serif}
-
-.hidden{display:none}
-#studentCard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
-#studentCard h2{margin-top:0}
-#studentCard label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:12px 0 4px}
-#studentCard input[type=text]{width:100%;max-width:340px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:Georgia,'Times New Roman',serif}
-#studentCard button{margin-top:16px}
-#studentLine{font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:0 0 4px}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 6px;font-weight:bold}
+.meta-line{text-align:center;color:#666;font-family:Helvetica,Arial,sans-serif;font-size:15px;margin:0 0 18px}
+.start-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:28px 0;font-family:Helvetica,Arial,sans-serif}
+.start-card h2{border:0;margin:0 0 18px;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.start-card label{display:block;font-weight:bold;margin:14px 0 6px}
+.start-card input[type=text]{width:100%;font-size:17px;padding:13px 15px;border:1px solid var(--line);border-radius:9px;font-family:inherit;background:#fff;color:var(--ink)}
+.start-card button{margin-top:22px}
+.start-error{display:none;color:var(--bad);font-weight:bold;margin:14px 0 0}
+.start-error.show{display:block}
+.student-line{font-family:Helvetica,Arial,sans-serif;font-weight:bold;color:var(--accent2);margin:24px 0 0}
+label.opt.locked{cursor:default}
+label.opt.locked:hover{border-color:var(--line)}
+label.opt.correct:hover{border-color:var(--good)}
+label.opt.incorrect:hover{border-color:var(--bad)}
 </style></head><body><div class="wrap">
-<h1>Intensive Reading Comprehension: Chapter 33</h1>
+<p class="kicker">M2 Education · Teacher Elise · ISEE Middle Level</p>
+<h1>Reading Comprehension Exercise: On the Banks of Plum Creek</h1>
+<p class="subtitle">Intensive Reading Comprehension: Chapter 33 — Wheels of Fire</p>
+<p class="meta-line">Chapter 33 · Laura Ingalls Wilder · 6 questions</p>
 <p class="subtitle">On the Banks of Plum Creek by Laura Ingalls Wilder  |  ISEE Middle Level (Difficult)</p>
-<div class="directions">Directions: Read the following extract from Chapter 33 (“Wheels of Fire”) carefully. Answer the six ISEE Middle Level comprehension questions that follow by selecting the single best choice (A, B, C, or D) based solely on the passage.</div>
-<div id="studentCard">
+<div class="directions">Directions: Read the following extract from Chapter 33 (“Wheels of Fire”) carefully. Answer the six ISEE Middle Level comprehension questions that follow by selecting the single best choice (A, B, C, or D) based solely on the passage. Click any option (A–D) for immediate answer verification and a full explanation. Your score updates as you progress.</div>
+<div class="start-card" id="start-card">
 <h2>Start the exercise</h2>
-<label for="studentName">Name</label>
-<input type="text" id="studentName" placeholder="Your name">
-<label for="studentClass">Class</label>
-<input type="text" id="studentClass" placeholder="Your class">
-<button id="startBtn" type="button">Start reading</button>
-<p id="startError" style="color:var(--bad);font-family:Helvetica,Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+<label for="student-name">Name</label>
+<input type="text" id="student-name" placeholder="Your name" autocomplete="name" onkeydown="startOnEnter(event)">
+<label for="student-class">Class</label>
+<input type="text" id="student-class" placeholder="Your class" onkeydown="startOnEnter(event)">
+<p class="start-error" id="start-error" role="alert"></p>
+<button type="button" onclick="startExercise()">Start reading</button>
 </div>
-<div id="quizArea" class="hidden">
-<p id="studentLine"></p>
+<div id="exercise" hidden>
+<p class="student-line"><span id="student-line"></span> · <span id="score" role="status"></span></p>
 <h2>Part I: Reading Passage — “Wheels of Fire”</h2>
 <div class="passage">
 <p>[1]  All the days were peaceful after that July day when the grasshoppers flew away. Rain fell and grass grew again over all the land that they had eaten bare and left brown and ugly.</p>
@@ -78,105 +87,129 @@ footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,san
 <h2>Part II: Comprehension Questions (ISEE Middle Level)</h2>
 <section class="q" data-answer="D">
 <p class="stem">1. Why did Pa’s ploughed fire-break fail to stop the fire completely on its own?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q1" value="A"> <strong>(A)</strong> Mr. Nelson accidentally drove his colt through the fire-break.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q1" value="B"> <strong>(B)</strong> The grass inside the fire-break had grown too tall and dry to resist sparks.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q1" value="C"> <strong>(C)</strong> Pa had not ploughed it wide enough to reach Plum Creek.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q1" value="D"> <strong>(D)</strong> Burning tumbleweeds rolled swiftly across the bare fire-break, carrying flames to the grass on the other side.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q1" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Mr. Nelson accidentally drove his colt through the fire-break.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q1" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> The grass inside the fire-break had grown too tall and dry to resist sparks.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q1" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Pa had not ploughed it wide enough to reach Plum Creek.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q1" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Burning tumbleweeds rolled swiftly across the bare fire-break, carrying flames to the grass on the other side.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Cause &amp; Effect</p><p>Explanation: Paragraphs 8 and 10 explain that burning tumbleweeds (&#x27;wheels of fire&#x27;) rolled swiftly before the wind right across the fire-break, even though the main fire itself was stopped by the fire-break in [15].</p>
 <p>Why others are incorrect: (C) contradicts [2] (&#x27;from the creek to the creek again&#x27;); (B) and (A) are false.</p></div>
 </section>
 <section class="q" data-answer="B">
 <p class="stem">2. In paragraph 4, why does Laura “remember Indian Territory” as soon as she sniffs the air?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q2" value="A"> <strong>(A)</strong> She misses the tall trees and cool rivers of Indian Territory.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q2" value="B"> <strong>(B)</strong> She recognizes the scent of prairie smoke from an earlier fire she experienced there.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q2" value="C"> <strong>(C)</strong> She remembers how Pet and Patty used to run faster than the wind.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q2" value="D"> <strong>(D)</strong> She realizes the wind is blowing in the opposite direction from Indian Territory.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q2" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She misses the tall trees and cool rivers of Indian Territory.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q2" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She recognizes the scent of prairie smoke from an earlier fire she experienced there.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q2" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She remembers how Pet and Patty used to run faster than the wind.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q2" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She realizes the wind is blowing in the opposite direction from Indian Territory.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Inference &amp; Prior Context</p><p>Explanation: Seeing a low cloud and sniffing &#x27;long and deep&#x27; ([4]) triggers her memory of a prairie fire in Indian Territory before Ma even sees the flames.</p>
 <p>Why others are incorrect: (A), (D), and (C) do not connect to sniffing smoke in the air.</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">3. What motivates Laura to overcome her fear and beat out a burning wheel in paragraph 13?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q3" value="A"> <strong>(A)</strong> Her baby sister Carrie is inside the house toward which the burning wheel is rolling.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q3" value="B"> <strong>(B)</strong> She wants to prove to Mr. Nelson that she is stronger than Mary.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q3" value="C"> <strong>(C)</strong> Ma orders her to guard the house while Ma saves the hay-stacks.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q3" value="D"> <strong>(D)</strong> She is angry that the fire ruined her turnip patch.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q3" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Her baby sister Carrie is inside the house toward which the burning wheel is rolling.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q3" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She wants to prove to Mr. Nelson that she is stronger than Mary.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q3" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Ma orders her to guard the house while Ma saves the hay-stacks.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q3" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She is angry that the fire ruined her turnip patch.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Character Motivation</p><p>Explanation: Paragraph 13 notes the wheel rolled toward the house and immediately states, &#x27;Carrie was in the house,&#x27; explaining why Laura acted instinctively despite being &#x27;so frightened.&#x27;</p>
 <p>Why others are incorrect: (B) and (D) are ungrounded; (C) contradicts Ma&#x27;s earlier order to &#x27;Stay back&#x27; ([9]).</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">4. In paragraph 15, the word “dwindled” most nearly means:</p>
-<label class="opt" data-letter="A"><input type="radio" name="q4" value="A"> <strong>(A)</strong> shrank and weakened gradually.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q4" value="B"> <strong>(B)</strong> spread across the water.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q4" value="C"> <strong>(C)</strong> flared up violently.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q4" value="D"> <strong>(D)</strong> hissed angrily.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q4" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> shrank and weakened gradually.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q4" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> spread across the water.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q4" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> flared up violently.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q4" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> hissed angrily.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Vocabulary in Context</p><p>Explanation: Trapped between the fire-break and the creek with no more fuel, the fire &#x27;dwindled down and died where it was&#x27; ([15]), meaning it shrank and lost strength.</p>
 <p>Why others are incorrect: (C) and (B) mean the opposite; (D) describes sound rather than shrinking.</p></div>
 </section>
 <section class="q" data-answer="C">
 <p class="stem">5. Which statement best describes how Ma’s attitude changes from paragraph 6 to paragraph 16?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q5" value="A"> <strong>(A)</strong> From resentment toward Mr. Nelson to reluctant tolerance.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q5" value="B"> <strong>(B)</strong> From anger at Pa for leaving to pride in her own strength.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q5" value="C"> <strong>(C)</strong> From confident self-reliance to humble gratitude for community help.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q5" value="D"> <strong>(D)</strong> From panic and helplessness to calm indifference.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q5" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> From resentment toward Mr. Nelson to reluctant tolerance.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q5" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> From anger at Pa for leaving to pride in her own strength.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q5" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> From confident self-reliance to humble gratitude for community help.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q5" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> From panic and helplessness to calm indifference.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Character &amp; Attitude Shift</p><p>Explanation: In [6], Ma assures the girls &#x27;we needn&#x27;t worry,&#x27; trusting the fire-break; after the crisis, she humbly tells Mr. Nelson they &#x27;could never have done it alone&#x27; and praises &#x27;good neighbours&#x27; ([16]).</p>
 <p>Why others are incorrect: (D), (A), and (B) contradict Ma&#x27;s courageous action and warm gratitude.</p></div>
 </section>
 <section class="q" data-answer="C">
 <p class="stem">6. How does the author organize this passage to build suspense?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q6" value="A"> <strong>(A)</strong> By describing the biology of tumbleweeds before mentioning the smoke.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q6" value="B"> <strong>(B)</strong> By starting with Pa’s return home and flashing back to the fire.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q6" value="C"> <strong>(C)</strong> By moving from peaceful recovery and quiet warning signs to sudden, escalating danger and cooperative rescue.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q6" value="D"> <strong>(D)</strong> By alternating between Mr. Nelson’s point of view and Carrie’s point of view.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q6" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> By describing the biology of tumbleweeds before mentioning the smoke.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q6" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> By starting with Pa’s return home and flashing back to the fire.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q6" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> By moving from peaceful recovery and quiet warning signs to sudden, escalating danger and cooperative rescue.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q6" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> By alternating between Mr. Nelson’s point of view and Carrie’s point of view.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Text Structure &amp; Pacing</p><p>Explanation: The passage opens peacefully ([1]-[3]), introduces a subtle sensory warning ([4]-[5]), erupts into fast-paced crisis ([7]-[13]), and resolves with cooperation ([14]-[16]).</p>
 <p>Why others are incorrect: (B), (D), and (A) are factually inaccurate about the passage&#x27;s structure.</p></div>
 </section>
 <div class="controls">
-<button type="button" onclick="checkAnswers()">Check answers</button>
 <button type="button" class="secondary" onclick="resetQuiz()">Retry / reset</button>
-<span id="score" role="status"></span>
+<span id="final-score" role="status"></span>
 </div>
 </div>
-<footer>On the Banks of Plum Creek — ISEE Middle Level intensive reading practice, Chapter 33 of 41.<br>M2 Education · Teacher Elise</footer>
+<footer>On the Banks of Plum Creek by Laura Ingalls Wilder — ISEE Middle Level intensive reading practice, Chapter 33 of 41.<br>M2 Education · Teacher Elise</footer>
 </div><script>
-function checkAnswers(){
-  var qs=document.querySelectorAll('.q');var score=0;
-  qs.forEach(function(q){
-    var ans=q.getAttribute('data-answer');
-    var sel=q.querySelector('input[type=radio]:checked');
-    var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
-    q.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-    var correctLabel=q.querySelector('label.opt[data-letter="'+ans+'"]');
-    if(correctLabel)correctLabel.classList.add('correct');
-    if(sel&&sel.value===ans){score++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
-    else{
-      if(sel){var sl=q.querySelector('label.opt[data-letter="'+sel.value+'"]');if(sl)sl.classList.add('incorrect');
-        verdict.textContent='\u2717 Incorrect \u2014 you chose ('+sel.value+'); correct answer is ('+ans+')';}
-      else{verdict.textContent='\u2717 Not answered \u2014 correct answer is ('+ans+')';}
-      verdict.className='verdict bad';
-    }
-    fb.classList.add('show');
-  });
-  document.getElementById('score').textContent='Score: '+score+' / '+qs.length;
-  document.getElementById('score').scrollIntoView({behavior:'smooth',block:'center'});
+var answeredCount=0;var scoreCount=0;var exerciseStarted=false;
+function totalQuestions(){return document.querySelectorAll('.q').length;}
+function studentLabel(){
+  var n=document.getElementById('student-name').value.trim();
+  var c=document.getElementById('student-class').value.trim();
+  return n+(c?' ('+c+')':'');
 }
-function resetQuiz(){
-  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;});
-  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
-  document.getElementById('score').textContent='';
-  window.scrollTo({top:0,behavior:'smooth'});
+function updateScore(){
+  var total=totalQuestions();
+  var text='Score: '+scoreCount+' / '+total+' \u00b7 Answered: '+answeredCount+'/'+total;
+  document.getElementById('score').textContent=text;
+  var fin=document.getElementById('final-score');
+  if(answeredCount===total&&total>0){fin.textContent=studentLabel()+' \u2014 Score: '+scoreCount+' / '+total;}
+  else{fin.textContent=text;}
 }
-
-document.getElementById("startBtn").onclick = function(){
-  var name = document.getElementById("studentName").value.trim();
-  var cls = document.getElementById("studentClass").value.trim();
-  if (!name || !cls) {
-    document.getElementById("startError").style.display = "block";
+function startExercise(){
+  var name=document.getElementById('student-name');
+  var cls=document.getElementById('student-class');
+  var err=document.getElementById('start-error');
+  if(!name.value.trim()||!cls.value.trim()){
+    err.textContent='Please enter your name and class before starting.';
+    err.classList.add('show');
+    (!name.value.trim()?name:cls).focus();
     return;
   }
-  document.getElementById("studentLine").textContent = name + " · " + cls;
-  document.getElementById("studentCard").classList.add("hidden");
-  document.getElementById("quizArea").classList.remove("hidden");
-  window.scrollTo(0, 0);
-};
+  err.classList.remove('show');
+  exerciseStarted=true;
+  document.getElementById('start-card').style.display='none';
+  document.getElementById('exercise').hidden=false;
+  document.getElementById('student-line').textContent=studentLabel();
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function startOnEnter(event){if(event.key==='Enter'){event.preventDefault();startExercise();}}
+function answerQuestion(input){
+  if(!exerciseStarted)return;
+  var q=input.closest('.q');
+  if(!q||q.getAttribute('data-done')==='1')return;
+  q.setAttribute('data-done','1');
+  var ans=q.getAttribute('data-answer');
+  var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
+  q.querySelectorAll('label.opt').forEach(function(l){
+    l.classList.add('locked');
+    if(l.getAttribute('data-letter')===ans)l.classList.add('correct');
+  });
+  q.querySelectorAll('input[type=radio]').forEach(function(r){r.disabled=true;});
+  answeredCount++;
+  if(input.value===ans){scoreCount++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
+  else{
+    var chosen=q.querySelector('label.opt[data-letter="'+input.value+'"]');
+    if(chosen)chosen.classList.add('incorrect');
+    verdict.textContent='\u2717 Incorrect \u2014 you chose ('+input.value+'); correct answer is ('+ans+')';
+    verdict.className='verdict bad';
+  }
+  fb.classList.add('show');
+  updateScore();
+}
+function resetQuiz(){
+  answeredCount=0;scoreCount=0;
+  document.querySelectorAll('.q').forEach(function(q){q.removeAttribute('data-done');});
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;r.disabled=false;});
+  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect','locked');});
+  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
 </script></body></html>

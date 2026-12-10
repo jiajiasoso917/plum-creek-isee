@@ -33,29 +33,38 @@ button.secondary{background:#fff;color:var(--accent);border:1px solid var(--acce
 .card .name{font-size:19px;font-weight:bold;margin:4px 0}
 .card .meta{font-size:14px;color:#666;font-family:Helvetica,Arial,sans-serif}
 footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,sans-serif}
-
-.hidden{display:none}
-#studentCard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
-#studentCard h2{margin-top:0}
-#studentCard label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:12px 0 4px}
-#studentCard input[type=text]{width:100%;max-width:340px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:Georgia,'Times New Roman',serif}
-#studentCard button{margin-top:16px}
-#studentLine{font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:0 0 4px}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 6px;font-weight:bold}
+.meta-line{text-align:center;color:#666;font-family:Helvetica,Arial,sans-serif;font-size:15px;margin:0 0 18px}
+.start-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:28px 0;font-family:Helvetica,Arial,sans-serif}
+.start-card h2{border:0;margin:0 0 18px;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.start-card label{display:block;font-weight:bold;margin:14px 0 6px}
+.start-card input[type=text]{width:100%;font-size:17px;padding:13px 15px;border:1px solid var(--line);border-radius:9px;font-family:inherit;background:#fff;color:var(--ink)}
+.start-card button{margin-top:22px}
+.start-error{display:none;color:var(--bad);font-weight:bold;margin:14px 0 0}
+.start-error.show{display:block}
+.student-line{font-family:Helvetica,Arial,sans-serif;font-weight:bold;color:var(--accent2);margin:24px 0 0}
+label.opt.locked{cursor:default}
+label.opt.locked:hover{border-color:var(--line)}
+label.opt.correct:hover{border-color:var(--good)}
+label.opt.incorrect:hover{border-color:var(--bad)}
 </style></head><body><div class="wrap">
-<h1>Intensive Reading Comprehension: Chapter 11</h1>
+<p class="kicker">M2 Education · Teacher Elise · ISEE Middle Level</p>
+<h1>Reading Comprehension Exercise: On the Banks of Plum Creek</h1>
+<p class="subtitle">Intensive Reading Comprehension: Chapter 11 — Runaway</p>
+<p class="meta-line">Chapter 11 · Laura Ingalls Wilder · 6 questions</p>
 <p class="subtitle">On the Banks of Plum Creek by Laura Ingalls Wilder  |  ISEE Middle Level (Difficult)</p>
-<div class="directions">Directions: Read the following extract from Chapter 11 (&quot;Runaway&quot;) carefully. Each paragraph is numbered for reference. Then answer the six ISEE Middle Level comprehension questions that follow by selecting the single best choice.</div>
-<div id="studentCard">
+<div class="directions">Directions: Read the following extract from Chapter 11 (&quot;Runaway&quot;) carefully. Each paragraph is numbered for reference. Then answer the six ISEE Middle Level comprehension questions that follow by selecting the single best choice. Click any option (A–D) for immediate answer verification and a full explanation. Your score updates as you progress.</div>
+<div class="start-card" id="start-card">
 <h2>Start the exercise</h2>
-<label for="studentName">Name</label>
-<input type="text" id="studentName" placeholder="Your name">
-<label for="studentClass">Class</label>
-<input type="text" id="studentClass" placeholder="Your class">
-<button id="startBtn" type="button">Start reading</button>
-<p id="startError" style="color:var(--bad);font-family:Helvetica,Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+<label for="student-name">Name</label>
+<input type="text" id="student-name" placeholder="Your name" autocomplete="name" onkeydown="startOnEnter(event)">
+<label for="student-class">Class</label>
+<input type="text" id="student-class" placeholder="Your class" onkeydown="startOnEnter(event)">
+<p class="start-error" id="start-error" role="alert"></p>
+<button type="button" onclick="startExercise()">Start reading</button>
 </div>
-<div id="quizArea" class="hidden">
-<p id="studentLine"></p>
+<div id="exercise" hidden>
+<p class="student-line"><span id="student-line"></span> · <span id="score" role="status"></span></p>
 <h2>Part I: Reading Passage — &quot;Runaway&quot;</h2>
 <div class="passage">
 <p>[1]  Finally Jack turned one ear that way, then the other. Then he looked up at Laura and a waggle went from his neck to his stubby tail. The wagon was coming!</p>
@@ -77,99 +86,123 @@ footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,san
 <h2>Part II: Comprehension Questions (ISEE Middle Level)</h2>
 <section class="q" data-answer="D">
 <p class="stem">1. Which of the following best describes the primary focus of this passage?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q1" value="A"> <strong>(A)</strong> A disagreement between Ma and Pa over whether oxen or horses are safer to drive</label>
-<label class="opt" data-letter="B"><input type="radio" name="q1" value="B"> <strong>(B)</strong> A quiet afternoon in which two sisters wait for their parents to return from town</label>
-<label class="opt" data-letter="C"><input type="radio" name="q1" value="C"> <strong>(C)</strong> Laura&#x27;s realization that Jack is too small to protect the family from large farm animals</label>
-<label class="opt" data-letter="D"><input type="radio" name="q1" value="D"> <strong>(D)</strong> A sudden crisis with runaway oxen that is narrowly averted by Pa&#x27;s decisive action</label>
+<label class="opt" data-letter="A"><input type="radio" name="q1" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> A disagreement between Ma and Pa over whether oxen or horses are safer to drive</label>
+<label class="opt" data-letter="B"><input type="radio" name="q1" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> A quiet afternoon in which two sisters wait for their parents to return from town</label>
+<label class="opt" data-letter="C"><input type="radio" name="q1" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Laura&#x27;s realization that Jack is too small to protect the family from large farm animals</label>
+<label class="opt" data-letter="D"><input type="radio" name="q1" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> A sudden crisis with runaway oxen that is narrowly averted by Pa&#x27;s decisive action</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Main Idea &amp; Central Conflict</p><p>The passage moves from the girls spotting the returning wagon (paragraphs 1–3) to the terrifying runaway of the oxen toward the steep creek bank (4–7), Pa&#x27;s forceful strike that turns Bright aside into the stable wall (7), and the family&#x27;s shaken relief afterward (8–15). (B) ignores the entire climax; (A) and (C) are unsupported by the text.</p></div>
 </section>
 <section class="q" data-answer="B">
 <p class="stem">2. In paragraph 4, why does Laura suddenly become &quot;still&quot; right after shouting in excitement?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q2" value="A"> <strong>(A)</strong> She is trying to listen to Jack&#x27;s warning bark from inside the dugout.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q2" value="B"> <strong>(B)</strong> She recognizes from the loud rattling and speed that the oxen are out of control.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q2" value="C"> <strong>(C)</strong> She is scolded by Mary for swinging her sunbonnet too wildly.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q2" value="D"> <strong>(D)</strong> She realizes that Pa has fallen behind the wagon and cannot be seen.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q2" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She is trying to listen to Jack&#x27;s warning bark from inside the dugout.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q2" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She recognizes from the loud rattling and speed that the oxen are out of control.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q2" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She is scolded by Mary for swinging her sunbonnet too wildly.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q2" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She realizes that Pa has fallen behind the wagon and cannot be seen.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Inference &amp; Character Reaction</p><p>Immediately after Mary observes, &#x27;They&#x27;re coming awful fast,&#x27; Laura stops shouting, hears the wagon rattling loudly, and realizes Pete and Bright are &#x27;running away&#x27; (paragraph 4). (C) is false because Mary makes an observation, not a scold; (D) is contradicted by paragraph 5; (A) is false because Jack is with them on top of the dugout.</p></div>
 </section>
 <section class="q" data-answer="D">
 <p class="stem">3. In paragraph 7, the word &quot;swerved&quot; most nearly means:</p>
-<label class="opt" data-letter="A"><input type="radio" name="q3" value="A"> <strong>(A)</strong> collapsed to the ground</label>
-<label class="opt" data-letter="B"><input type="radio" name="q3" value="B"> <strong>(B)</strong> stopped completely</label>
-<label class="opt" data-letter="C"><input type="radio" name="q3" value="C"> <strong>(C)</strong> sped up dramatically</label>
-<label class="opt" data-letter="D"><input type="radio" name="q3" value="D"> <strong>(D)</strong> turned sharply aside</label>
+<label class="opt" data-letter="A"><input type="radio" name="q3" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> collapsed to the ground</label>
+<label class="opt" data-letter="B"><input type="radio" name="q3" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> stopped completely</label>
+<label class="opt" data-letter="C"><input type="radio" name="q3" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> sped up dramatically</label>
+<label class="opt" data-letter="D"><input type="radio" name="q3" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> turned sharply aside</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Vocabulary in Context</p><p>Pa is desperately trying to &#x27;turn Bright back from the creek bank&#x27; (paragraph 6). When Pa strikes Bright&#x27;s head, Bright &#x27;swerved,&#x27; causing the wagon to flash past the edge and crash against the stable instead of going over the bank (paragraph 7). Thus, &#x27;turned sharply aside&#x27; fits the spatial action precisely.</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">4. What does Ma&#x27;s statement in paragraph 13 (&quot;But I might have known you wouldn&#x27;t let that happen&quot;) reveal about her?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q4" value="A"> <strong>(A)</strong> She tries to reassure Pa and restore calm despite her own lingering terror.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q4" value="B"> <strong>(B)</strong> She blames Bright rather than Pete for the accident.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q4" value="C"> <strong>(C)</strong> She was never actually frightened during the runaway.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q4" value="D"> <strong>(D)</strong> She believes Laura and Mary were exaggerating the danger from the roof.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q4" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She tries to reassure Pa and restore calm despite her own lingering terror.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q4" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She blames Bright rather than Pete for the accident.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q4" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She was never actually frightened during the runaway.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q4" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She believes Laura and Mary were exaggerating the danger from the roof.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Character Motivation &amp; Subtext</p><p>Paragraph 9 explicitly notes that Ma&#x27;s &#x27;face was grey and she was shaking all over,&#x27; and she admits she thought they were going over the bank &#x27;for a minute.&#x27; Her praise of Pa is a deliberate effort to calm him and the children. (C) contradicts paragraph 9; (B) is Pa&#x27;s remark in paragraph 14; (D) is unsupported.</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">5. Why does the author include Pa&#x27;s remark about Pete in paragraph 14 (&quot;He saw the stable and wanted his supper&quot;)?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q5" value="A"> <strong>(A)</strong> To show Pa using humor and understatement to ease the family&#x27;s fear after a brush with disaster</label>
-<label class="opt" data-letter="B"><input type="radio" name="q5" value="B"> <strong>(B)</strong> To demonstrate that Pa was angry at Pete for disobeying his commands</label>
-<label class="opt" data-letter="C"><input type="radio" name="q5" value="C"> <strong>(C)</strong> To prove that Bright was actually trying to protect Ma and Carrie from falling</label>
-<label class="opt" data-letter="D"><input type="radio" name="q5" value="D"> <strong>(D)</strong> To explain why Laura prefers cattle over horses later in the evening</label>
+<label class="opt" data-letter="A"><input type="radio" name="q5" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> To show Pa using humor and understatement to ease the family&#x27;s fear after a brush with disaster</label>
+<label class="opt" data-letter="B"><input type="radio" name="q5" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> To demonstrate that Pa was angry at Pete for disobeying his commands</label>
+<label class="opt" data-letter="C"><input type="radio" name="q5" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> To prove that Bright was actually trying to protect Ma and Carrie from falling</label>
+<label class="opt" data-letter="D"><input type="radio" name="q5" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> To explain why Laura prefers cattle over horses later in the evening</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Author&#x27;s Purpose &amp; Tone</p><p>Right after a life-threatening moment, Pa says &#x27;Pshaw!&#x27; and jokingly defends &#x27;good old Pete&#x27; as simply eager for supper. Laura&#x27;s reaction in paragraph 15 (&#x27;But Laura knew that Ma and Carrie would have fallen...&#x27;) confirms that the danger was real and Pa is downplaying it to comfort them. (C), (D), and (B) contradict the text.</p></div>
 </section>
 <section class="q" data-answer="C">
 <p class="stem">6. Which contrast is most strongly emphasized in paragraphs 14 and 15?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q6" value="A"> <strong>(A)</strong> Jack&#x27;s bravery at the stable versus Pa&#x27;s hesitation near the creek</label>
-<label class="opt" data-letter="B"><input type="radio" name="q6" value="B"> <strong>(B)</strong> Carrie&#x27;s loud crying versus Mary&#x27;s complete indifference</label>
-<label class="opt" data-letter="C"><input type="radio" name="q6" value="C"> <strong>(C)</strong> Pa&#x27;s lighthearted explanation versus Laura&#x27;s acute awareness of how close they came to tragedy</label>
-<label class="opt" data-letter="D"><input type="radio" name="q6" value="D"> <strong>(D)</strong> Ma&#x27;s torn dress versus the undamaged wagon box</label>
+<label class="opt" data-letter="A"><input type="radio" name="q6" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Jack&#x27;s bravery at the stable versus Pa&#x27;s hesitation near the creek</label>
+<label class="opt" data-letter="B"><input type="radio" name="q6" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> Carrie&#x27;s loud crying versus Mary&#x27;s complete indifference</label>
+<label class="opt" data-letter="C"><input type="radio" name="q6" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Pa&#x27;s lighthearted explanation versus Laura&#x27;s acute awareness of how close they came to tragedy</label>
+<label class="opt" data-letter="D"><input type="radio" name="q6" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Ma&#x27;s torn dress versus the undamaged wagon box</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Perspective &amp; Contrast</p><p>Paragraph 14 presents Pa brushing off the event (&#x27;Pshaw!&#x27;), while paragraph 15 begins with &#x27;But Laura knew...&#x27; and details how Ma and Carrie would have fallen into the creek had Pa not acted so quickly and forcefully. (B), (A), and (D) misstate details from the passage.</p></div>
 </section>
 <div class="controls">
-<button type="button" onclick="checkAnswers()">Check answers</button>
 <button type="button" class="secondary" onclick="resetQuiz()">Retry / reset</button>
-<span id="score" role="status"></span>
+<span id="final-score" role="status"></span>
 </div>
 </div>
-<footer>On the Banks of Plum Creek — ISEE Middle Level intensive reading practice, Chapter 11 of 41.<br>M2 Education · Teacher Elise</footer>
+<footer>On the Banks of Plum Creek by Laura Ingalls Wilder — ISEE Middle Level intensive reading practice, Chapter 11 of 41.<br>M2 Education · Teacher Elise</footer>
 </div><script>
-function checkAnswers(){
-  var qs=document.querySelectorAll('.q');var score=0;
-  qs.forEach(function(q){
-    var ans=q.getAttribute('data-answer');
-    var sel=q.querySelector('input[type=radio]:checked');
-    var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
-    q.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-    var correctLabel=q.querySelector('label.opt[data-letter="'+ans+'"]');
-    if(correctLabel)correctLabel.classList.add('correct');
-    if(sel&&sel.value===ans){score++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
-    else{
-      if(sel){var sl=q.querySelector('label.opt[data-letter="'+sel.value+'"]');if(sl)sl.classList.add('incorrect');
-        verdict.textContent='\u2717 Incorrect \u2014 you chose ('+sel.value+'); correct answer is ('+ans+')';}
-      else{verdict.textContent='\u2717 Not answered \u2014 correct answer is ('+ans+')';}
-      verdict.className='verdict bad';
-    }
-    fb.classList.add('show');
-  });
-  document.getElementById('score').textContent='Score: '+score+' / '+qs.length;
-  document.getElementById('score').scrollIntoView({behavior:'smooth',block:'center'});
+var answeredCount=0;var scoreCount=0;var exerciseStarted=false;
+function totalQuestions(){return document.querySelectorAll('.q').length;}
+function studentLabel(){
+  var n=document.getElementById('student-name').value.trim();
+  var c=document.getElementById('student-class').value.trim();
+  return n+(c?' ('+c+')':'');
 }
-function resetQuiz(){
-  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;});
-  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
-  document.getElementById('score').textContent='';
-  window.scrollTo({top:0,behavior:'smooth'});
+function updateScore(){
+  var total=totalQuestions();
+  var text='Score: '+scoreCount+' / '+total+' \u00b7 Answered: '+answeredCount+'/'+total;
+  document.getElementById('score').textContent=text;
+  var fin=document.getElementById('final-score');
+  if(answeredCount===total&&total>0){fin.textContent=studentLabel()+' \u2014 Score: '+scoreCount+' / '+total;}
+  else{fin.textContent=text;}
 }
-
-document.getElementById("startBtn").onclick = function(){
-  var name = document.getElementById("studentName").value.trim();
-  var cls = document.getElementById("studentClass").value.trim();
-  if (!name || !cls) {
-    document.getElementById("startError").style.display = "block";
+function startExercise(){
+  var name=document.getElementById('student-name');
+  var cls=document.getElementById('student-class');
+  var err=document.getElementById('start-error');
+  if(!name.value.trim()||!cls.value.trim()){
+    err.textContent='Please enter your name and class before starting.';
+    err.classList.add('show');
+    (!name.value.trim()?name:cls).focus();
     return;
   }
-  document.getElementById("studentLine").textContent = name + " · " + cls;
-  document.getElementById("studentCard").classList.add("hidden");
-  document.getElementById("quizArea").classList.remove("hidden");
-  window.scrollTo(0, 0);
-};
+  err.classList.remove('show');
+  exerciseStarted=true;
+  document.getElementById('start-card').style.display='none';
+  document.getElementById('exercise').hidden=false;
+  document.getElementById('student-line').textContent=studentLabel();
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function startOnEnter(event){if(event.key==='Enter'){event.preventDefault();startExercise();}}
+function answerQuestion(input){
+  if(!exerciseStarted)return;
+  var q=input.closest('.q');
+  if(!q||q.getAttribute('data-done')==='1')return;
+  q.setAttribute('data-done','1');
+  var ans=q.getAttribute('data-answer');
+  var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
+  q.querySelectorAll('label.opt').forEach(function(l){
+    l.classList.add('locked');
+    if(l.getAttribute('data-letter')===ans)l.classList.add('correct');
+  });
+  q.querySelectorAll('input[type=radio]').forEach(function(r){r.disabled=true;});
+  answeredCount++;
+  if(input.value===ans){scoreCount++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
+  else{
+    var chosen=q.querySelector('label.opt[data-letter="'+input.value+'"]');
+    if(chosen)chosen.classList.add('incorrect');
+    verdict.textContent='\u2717 Incorrect \u2014 you chose ('+input.value+'); correct answer is ('+ans+')';
+    verdict.className='verdict bad';
+  }
+  fb.classList.add('show');
+  updateScore();
+}
+function resetQuiz(){
+  answeredCount=0;scoreCount=0;
+  document.querySelectorAll('.q').forEach(function(q){q.removeAttribute('data-done');});
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;r.disabled=false;});
+  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect','locked');});
+  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
 </script></body></html>

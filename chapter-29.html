@@ -33,29 +33,38 @@ button.secondary{background:#fff;color:var(--accent);border:1px solid var(--acce
 .card .name{font-size:19px;font-weight:bold;margin:4px 0}
 .card .meta{font-size:14px;color:#666;font-family:Helvetica,Arial,sans-serif}
 footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,sans-serif}
-
-.hidden{display:none}
-#studentCard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
-#studentCard h2{margin-top:0}
-#studentCard label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:12px 0 4px}
-#studentCard input[type=text]{width:100%;max-width:340px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:Georgia,'Times New Roman',serif}
-#studentCard button{margin-top:16px}
-#studentLine{font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:0 0 4px}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 6px;font-weight:bold}
+.meta-line{text-align:center;color:#666;font-family:Helvetica,Arial,sans-serif;font-size:15px;margin:0 0 18px}
+.start-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:28px 0;font-family:Helvetica,Arial,sans-serif}
+.start-card h2{border:0;margin:0 0 18px;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.start-card label{display:block;font-weight:bold;margin:14px 0 6px}
+.start-card input[type=text]{width:100%;font-size:17px;padding:13px 15px;border:1px solid var(--line);border-radius:9px;font-family:inherit;background:#fff;color:var(--ink)}
+.start-card button{margin-top:22px}
+.start-error{display:none;color:var(--bad);font-weight:bold;margin:14px 0 0}
+.start-error.show{display:block}
+.student-line{font-family:Helvetica,Arial,sans-serif;font-weight:bold;color:var(--accent2);margin:24px 0 0}
+label.opt.locked{cursor:default}
+label.opt.locked:hover{border-color:var(--line)}
+label.opt.correct:hover{border-color:var(--good)}
+label.opt.incorrect:hover{border-color:var(--bad)}
 </style></head><body><div class="wrap">
-<h1>Intensive Reading Comprehension: Chapter 29</h1>
+<p class="kicker">M2 Education · Teacher Elise · ISEE Middle Level</p>
+<h1>Reading Comprehension Exercise: On the Banks of Plum Creek</h1>
+<p class="subtitle">Intensive Reading Comprehension: Chapter 29 — The Darkest Hour Is Just Before Dawn</p>
+<p class="meta-line">Chapter 29 · Laura Ingalls Wilder · 6 questions</p>
 <p class="subtitle">On the Banks of Plum Creek by Laura Ingalls Wilder  |  ISEE Middle Level (Difficult)</p>
-<div class="directions">Directions: Read the following extract from Chapter 29 (&quot;The Darkest Hour Is Just Before Dawn&quot;) carefully, then answer the six multiple-choice questions that follow. Refer to the numbered paragraphs [1], [2], etc., when checking your evidence.</div>
-<div id="studentCard">
+<div class="directions">Directions: Read the following extract from Chapter 29 (&quot;The Darkest Hour Is Just Before Dawn&quot;) carefully, then answer the six multiple-choice questions that follow. Refer to the numbered paragraphs [1], [2], etc., when checking your evidence. Click any option (A–D) for immediate answer verification and a full explanation. Your score updates as you progress.</div>
+<div class="start-card" id="start-card">
 <h2>Start the exercise</h2>
-<label for="studentName">Name</label>
-<input type="text" id="studentName" placeholder="Your name">
-<label for="studentClass">Class</label>
-<input type="text" id="studentClass" placeholder="Your class">
-<button id="startBtn" type="button">Start reading</button>
-<p id="startError" style="color:var(--bad);font-family:Helvetica,Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+<label for="student-name">Name</label>
+<input type="text" id="student-name" placeholder="Your name" autocomplete="name" onkeydown="startOnEnter(event)">
+<label for="student-class">Class</label>
+<input type="text" id="student-class" placeholder="Your class" onkeydown="startOnEnter(event)">
+<p class="start-error" id="start-error" role="alert"></p>
+<button type="button" onclick="startExercise()">Start reading</button>
 </div>
-<div id="quizArea" class="hidden">
-<p id="studentLine"></p>
+<div id="exercise" hidden>
+<p class="student-line"><span id="student-line"></span> · <span id="score" role="status"></span></p>
 <h2>Part I: Reading Passage — &quot;The Darkest Hour Is Just Before Dawn&quot;</h2>
 <div class="passage">
 <p>[1]  At last that long visit was ended. Mrs. Nelson was going home and taking Anna. Then a terrible thing happened. Anna would not give up Charlotte.</p>
@@ -79,105 +88,129 @@ footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,san
 <h2>Part II: Comprehension Questions (ISEE Middle Level)</h2>
 <section class="q" data-answer="D">
 <p class="stem">1. Why does Laura answer &#x27;No, Ma&#x27; in paragraph 11 even after Mr. Nelson generously chops a whole pile of wood for them?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q1" value="A"> <strong>(A)</strong> She is angry that Ma made her stay inside the attic all day.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q1" value="B"> <strong>(B)</strong> She is ungrateful to Mr. Nelson and dislikes the Nelsons.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q1" value="C"> <strong>(C)</strong> She believes Mr. Nelson only chopped the wood in exchange for Charlotte.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q1" value="D"> <strong>(D)</strong> She is brutally honest about her grief and cannot pretend to feel glad when losing Charlotte still hurts deeply.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q1" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She is angry that Ma made her stay inside the attic all day.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q1" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She is ungrateful to Mr. Nelson and dislikes the Nelsons.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q1" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She believes Mr. Nelson only chopped the wood in exchange for Charlotte.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q1" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She is brutally honest about her grief and cannot pretend to feel glad when losing Charlotte still hurts deeply.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Character Integrity &amp; Honesty</p><p>Why it is correct: Even though Laura recognizes that Mr. Nelson is a good neighbor, she refuses to lie to please Ma: &#x27;Her heart was crying all the time for Pa and for Charlotte&#x27; (Paragraph [11]).</p>
 <p>Why other choices are incorrect: (B) Earlier, Laura liked Mrs. Nelson; her grief is about Charlotte and Pa, not ingratitude. (C) Mr. Nelson chopped wood out of neighborly kindness. (A) Ma did not trap her in the attic.</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">2. In paragraph 13, why does the author describe Charlotte as having been &#x27;scalped&#x27; with a &#x27;bleeding red&#x27; yarn mouth?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q2" value="A"> <strong>(A)</strong> To show how vividly Laura views Charlotte as a living, suffering companion rather than a mere toy</label>
-<label class="opt" data-letter="B"><input type="radio" name="q2" value="B"> <strong>(B)</strong> To prove that Ma had sewn Charlotte poorly years ago</label>
-<label class="opt" data-letter="C"><input type="radio" name="q2" value="C"> <strong>(C)</strong> To show that Laura is more upset about the ruined yarn than about Anna</label>
-<label class="opt" data-letter="D"><input type="radio" name="q2" value="D"> <strong>(D)</strong> To suggest that wild animals in the Nelsons&#x27; barnyard attacked the doll</label>
+<label class="opt" data-letter="A"><input type="radio" name="q2" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> To show how vividly Laura views Charlotte as a living, suffering companion rather than a mere toy</label>
+<label class="opt" data-letter="B"><input type="radio" name="q2" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> To prove that Ma had sewn Charlotte poorly years ago</label>
+<label class="opt" data-letter="C"><input type="radio" name="q2" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> To show that Laura is more upset about the ruined yarn than about Anna</label>
+<label class="opt" data-letter="D"><input type="radio" name="q2" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> To suggest that wild animals in the Nelsons&#x27; barnyard attacked the doll</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Imagery &amp; Empathy</p><p>Why it is correct: Words like &#x27;drowned,&#x27; &#x27;scalped,&#x27; and &#x27;bleeding red&#x27; treat the rag doll like a wounded person—mirroring Laura&#x27;s deep emotional bond with Charlotte (which Ma initially underestimated in Paragraph [6]).</p>
 <p>Why other choices are incorrect: (D) Paragraph [13] explicitly states &#x27;Anna had scalped her&#x27; and &#x27;Anna had thrown Charlotte away.&#x27; (B) and (C) miss the emotional personification.</p></div>
 </section>
 <section class="q" data-answer="C">
 <p class="stem">3. How does Ma&#x27;s attitude toward Laura&#x27;s attachment to Charlotte evolve from paragraph 4 to paragraph 17?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q3" value="A"> <strong>(A)</strong> From blaming Mrs. Nelson for taking the doll to forbidding Laura from visiting the Nelsons</label>
-<label class="opt" data-letter="B"><input type="radio" name="q3" value="B"> <strong>(B)</strong> From encouraging Laura to keep the doll to demanding she return it to Anna</label>
-<label class="opt" data-letter="C"><input type="radio" name="q3" value="C"> <strong>(C)</strong> From dismissing it as childish selfishness to recognizing Laura&#x27;s act as a rightful rescue and helping restore the doll</label>
-<label class="opt" data-letter="D"><input type="radio" name="q3" value="D"> <strong>(D)</strong> From feeling proud of Laura&#x27;s generosity to punishing her for stealing</label>
+<label class="opt" data-letter="A"><input type="radio" name="q3" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> From blaming Mrs. Nelson for taking the doll to forbidding Laura from visiting the Nelsons</label>
+<label class="opt" data-letter="B"><input type="radio" name="q3" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> From encouraging Laura to keep the doll to demanding she return it to Anna</label>
+<label class="opt" data-letter="C"><input type="radio" name="q3" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> From dismissing it as childish selfishness to recognizing Laura&#x27;s act as a rightful rescue and helping restore the doll</label>
+<label class="opt" data-letter="D"><input type="radio" name="q3" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> From feeling proud of Laura&#x27;s generosity to punishing her for stealing</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Character Development &amp; Theme</p><p>Why it is correct: At first Ma scolds Laura (&#x27;For shame, Laura... You must not be so selfish,&#x27; Paragraphs [4], [6]). After seeing Charlotte ruined in the puddle, Ma comforts Laura on her lap, agrees taking her back was not stealing, and promises to &#x27;make her as good as new&#x27; (Paragraphs [16]–[17]).</p>
 <p>Why other choices are incorrect: (B) and (D) Ma does not punish Laura or make her return Charlotte. (A) Ma never blames Mrs. Nelson or forbids visits.</p></div>
 </section>
 <section class="q" data-answer="D">
 <p class="stem">4. In paragraph 15, what does Laura&#x27;s declaration—&#x27;I—I stole her. I don’t care, Ma, I don’t care if I did!&#x27;—reveal about her state of mind?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q4" value="A"> <strong>(A)</strong> She wants to boast to Mary that she outsmarted Mrs. Nelson.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q4" value="B"> <strong>(B)</strong> She hopes to make Ma angry so Pa will come home sooner.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q4" value="C"> <strong>(C)</strong> She no longer respects Ma&#x27;s rules about honesty and property.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q4" value="D"> <strong>(D)</strong> Her loyalty and love for Charlotte are so fierce that she is willing to accept punishment rather than abandon her.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q4" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She wants to boast to Mary that she outsmarted Mrs. Nelson.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q4" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She hopes to make Ma angry so Pa will come home sooner.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q4" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She no longer respects Ma&#x27;s rules about honesty and property.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q4" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Her loyalty and love for Charlotte are so fierce that she is willing to accept punishment rather than abandon her.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Inference &amp; Moral Conflict</p><p>Why it is correct: Laura normally fears breaking rules or disappointing Ma and Pa, so defying the label of &#x27;stealing&#x27; shows how fiercely protective she feels toward the battered doll she rescued from the frozen puddle.</p>
 <p>Why other choices are incorrect: (C) She is confessing immediately to Ma, not abandoning her moral sense. (B) and (A) are unsupported.</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">5. Why does the author mention in paragraph 7 that &#x27;Everything was empty and cold&#x27;?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q5" value="A"> <strong>(A)</strong> The empty attic and cold wind reflect Laura&#x27;s inner loneliness without Pa and Charlotte.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q5" value="B"> <strong>(B)</strong> The stove fire had gone out while Mrs. Nelson was visiting.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q5" value="C"> <strong>(C)</strong> Mary had taken all the blankets downstairs to the bedroom.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q5" value="D"> <strong>(D)</strong> Mr. Nelson had not yet brought the load of firewood.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q5" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> The empty attic and cold wind reflect Laura&#x27;s inner loneliness without Pa and Charlotte.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q5" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> The stove fire had gone out while Mrs. Nelson was visiting.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q5" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Mary had taken all the blankets downstairs to the bedroom.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q5" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Mr. Nelson had not yet brought the load of firewood.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Setting as Mood (Pathetic Fallacy)</p><p>Why it is correct: Paragraph [7] pairs Laura&#x27;s inner ache (&#x27;Pa was not there, and Charlotte’s box was empty&#x27;) with the &#x27;wind went howling by the eaves,&#x27; using the cold, empty attic to mirror her emotional desolation.</p>
 <p>Why other choices are incorrect: (B), (D), and (C) reduce a poetic reflection of Laura&#x27;s loneliness to unrelated household details.</p></div>
 </section>
 <section class="q" data-answer="B">
 <p class="stem">6. Why do Ma and Laura conclude in paragraph 17 that &#x27;it had not been wrong for Laura to take back Charlotte&#x27;?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q6" value="A"> <strong>(A)</strong> Because Pa had originally bought Charlotte from Mr. Nelson</label>
-<label class="opt" data-letter="B"><input type="radio" name="q6" value="B"> <strong>(B)</strong> Because Anna had abandoned and ruined the doll in the mud, forfeiting any right to keep her</label>
-<label class="opt" data-letter="C"><input type="radio" name="q6" value="C"> <strong>(C)</strong> Because Mrs. Nelson told Ma that Anna preferred paper dolls anyway</label>
-<label class="opt" data-letter="D"><input type="radio" name="q6" value="D"> <strong>(D)</strong> Because Laura left one of her paper dolls in exchange for Charlotte</label>
+<label class="opt" data-letter="A"><input type="radio" name="q6" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Because Pa had originally bought Charlotte from Mr. Nelson</label>
+<label class="opt" data-letter="B"><input type="radio" name="q6" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> Because Anna had abandoned and ruined the doll in the mud, forfeiting any right to keep her</label>
+<label class="opt" data-letter="C"><input type="radio" name="q6" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Because Mrs. Nelson told Ma that Anna preferred paper dolls anyway</label>
+<label class="opt" data-letter="D"><input type="radio" name="q6" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Because Laura left one of her paper dolls in exchange for Charlotte</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Cause and Effect / Reasoning</p><p>Why it is correct: Laura was told to give Charlotte up to make Anna happy (Paragraph [8]). Finding Charlotte discarded, frozen, and torn in a barnyard puddle proves Anna did not value her, turning Laura&#x27;s act from &#x27;theft&#x27; into a rescue.</p>
 <p>Why other choices are incorrect: (C), (A), and (D) contradict the text (Charlotte was Laura&#x27;s from Wisconsin, and no trade or message from Mrs. Nelson occurred).</p></div>
 </section>
 <div class="controls">
-<button type="button" onclick="checkAnswers()">Check answers</button>
 <button type="button" class="secondary" onclick="resetQuiz()">Retry / reset</button>
-<span id="score" role="status"></span>
+<span id="final-score" role="status"></span>
 </div>
 </div>
-<footer>On the Banks of Plum Creek — ISEE Middle Level intensive reading practice, Chapter 29 of 41.<br>M2 Education · Teacher Elise</footer>
+<footer>On the Banks of Plum Creek by Laura Ingalls Wilder — ISEE Middle Level intensive reading practice, Chapter 29 of 41.<br>M2 Education · Teacher Elise</footer>
 </div><script>
-function checkAnswers(){
-  var qs=document.querySelectorAll('.q');var score=0;
-  qs.forEach(function(q){
-    var ans=q.getAttribute('data-answer');
-    var sel=q.querySelector('input[type=radio]:checked');
-    var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
-    q.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-    var correctLabel=q.querySelector('label.opt[data-letter="'+ans+'"]');
-    if(correctLabel)correctLabel.classList.add('correct');
-    if(sel&&sel.value===ans){score++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
-    else{
-      if(sel){var sl=q.querySelector('label.opt[data-letter="'+sel.value+'"]');if(sl)sl.classList.add('incorrect');
-        verdict.textContent='\u2717 Incorrect \u2014 you chose ('+sel.value+'); correct answer is ('+ans+')';}
-      else{verdict.textContent='\u2717 Not answered \u2014 correct answer is ('+ans+')';}
-      verdict.className='verdict bad';
-    }
-    fb.classList.add('show');
-  });
-  document.getElementById('score').textContent='Score: '+score+' / '+qs.length;
-  document.getElementById('score').scrollIntoView({behavior:'smooth',block:'center'});
+var answeredCount=0;var scoreCount=0;var exerciseStarted=false;
+function totalQuestions(){return document.querySelectorAll('.q').length;}
+function studentLabel(){
+  var n=document.getElementById('student-name').value.trim();
+  var c=document.getElementById('student-class').value.trim();
+  return n+(c?' ('+c+')':'');
 }
-function resetQuiz(){
-  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;});
-  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
-  document.getElementById('score').textContent='';
-  window.scrollTo({top:0,behavior:'smooth'});
+function updateScore(){
+  var total=totalQuestions();
+  var text='Score: '+scoreCount+' / '+total+' \u00b7 Answered: '+answeredCount+'/'+total;
+  document.getElementById('score').textContent=text;
+  var fin=document.getElementById('final-score');
+  if(answeredCount===total&&total>0){fin.textContent=studentLabel()+' \u2014 Score: '+scoreCount+' / '+total;}
+  else{fin.textContent=text;}
 }
-
-document.getElementById("startBtn").onclick = function(){
-  var name = document.getElementById("studentName").value.trim();
-  var cls = document.getElementById("studentClass").value.trim();
-  if (!name || !cls) {
-    document.getElementById("startError").style.display = "block";
+function startExercise(){
+  var name=document.getElementById('student-name');
+  var cls=document.getElementById('student-class');
+  var err=document.getElementById('start-error');
+  if(!name.value.trim()||!cls.value.trim()){
+    err.textContent='Please enter your name and class before starting.';
+    err.classList.add('show');
+    (!name.value.trim()?name:cls).focus();
     return;
   }
-  document.getElementById("studentLine").textContent = name + " · " + cls;
-  document.getElementById("studentCard").classList.add("hidden");
-  document.getElementById("quizArea").classList.remove("hidden");
-  window.scrollTo(0, 0);
-};
+  err.classList.remove('show');
+  exerciseStarted=true;
+  document.getElementById('start-card').style.display='none';
+  document.getElementById('exercise').hidden=false;
+  document.getElementById('student-line').textContent=studentLabel();
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function startOnEnter(event){if(event.key==='Enter'){event.preventDefault();startExercise();}}
+function answerQuestion(input){
+  if(!exerciseStarted)return;
+  var q=input.closest('.q');
+  if(!q||q.getAttribute('data-done')==='1')return;
+  q.setAttribute('data-done','1');
+  var ans=q.getAttribute('data-answer');
+  var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
+  q.querySelectorAll('label.opt').forEach(function(l){
+    l.classList.add('locked');
+    if(l.getAttribute('data-letter')===ans)l.classList.add('correct');
+  });
+  q.querySelectorAll('input[type=radio]').forEach(function(r){r.disabled=true;});
+  answeredCount++;
+  if(input.value===ans){scoreCount++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
+  else{
+    var chosen=q.querySelector('label.opt[data-letter="'+input.value+'"]');
+    if(chosen)chosen.classList.add('incorrect');
+    verdict.textContent='\u2717 Incorrect \u2014 you chose ('+input.value+'); correct answer is ('+ans+')';
+    verdict.className='verdict bad';
+  }
+  fb.classList.add('show');
+  updateScore();
+}
+function resetQuiz(){
+  answeredCount=0;scoreCount=0;
+  document.querySelectorAll('.q').forEach(function(q){q.removeAttribute('data-done');});
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;r.disabled=false;});
+  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect','locked');});
+  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
 </script></body></html>

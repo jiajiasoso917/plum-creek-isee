@@ -33,29 +33,38 @@ button.secondary{background:#fff;color:var(--accent);border:1px solid var(--acce
 .card .name{font-size:19px;font-weight:bold;margin:4px 0}
 .card .meta{font-size:14px;color:#666;font-family:Helvetica,Arial,sans-serif}
 footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,sans-serif}
-
-.hidden{display:none}
-#studentCard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
-#studentCard h2{margin-top:0}
-#studentCard label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:12px 0 4px}
-#studentCard input[type=text]{width:100%;max-width:340px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:Georgia,'Times New Roman',serif}
-#studentCard button{margin-top:16px}
-#studentLine{font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:0 0 4px}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 6px;font-weight:bold}
+.meta-line{text-align:center;color:#666;font-family:Helvetica,Arial,sans-serif;font-size:15px;margin:0 0 18px}
+.start-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:28px 0;font-family:Helvetica,Arial,sans-serif}
+.start-card h2{border:0;margin:0 0 18px;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.start-card label{display:block;font-weight:bold;margin:14px 0 6px}
+.start-card input[type=text]{width:100%;font-size:17px;padding:13px 15px;border:1px solid var(--line);border-radius:9px;font-family:inherit;background:#fff;color:var(--ink)}
+.start-card button{margin-top:22px}
+.start-error{display:none;color:var(--bad);font-weight:bold;margin:14px 0 0}
+.start-error.show{display:block}
+.student-line{font-family:Helvetica,Arial,sans-serif;font-weight:bold;color:var(--accent2);margin:24px 0 0}
+label.opt.locked{cursor:default}
+label.opt.locked:hover{border-color:var(--line)}
+label.opt.correct:hover{border-color:var(--good)}
+label.opt.incorrect:hover{border-color:var(--bad)}
 </style></head><body><div class="wrap">
-<h1>Intensive Reading Comprehension: Chapter 30</h1>
+<p class="kicker">M2 Education · Teacher Elise · ISEE Middle Level</p>
+<h1>Reading Comprehension Exercise: On the Banks of Plum Creek</h1>
+<p class="subtitle">Intensive Reading Comprehension: Chapter 30 — Going to Town</p>
+<p class="meta-line">Chapter 30 · Laura Ingalls Wilder · 6 questions</p>
 <p class="subtitle">On the Banks of Plum Creek by Laura Ingalls Wilder  |  ISEE Middle Level (Difficult)</p>
-<div class="directions">Directions: Read the following extract from Chapter 30 (&quot;Going to Town&quot;) carefully, then answer the six multiple-choice questions that follow. Refer to the numbered paragraphs [1], [2], etc., when checking your evidence.</div>
-<div id="studentCard">
+<div class="directions">Directions: Read the following extract from Chapter 30 (&quot;Going to Town&quot;) carefully, then answer the six multiple-choice questions that follow. Refer to the numbered paragraphs [1], [2], etc., when checking your evidence. Click any option (A–D) for immediate answer verification and a full explanation. Your score updates as you progress.</div>
+<div class="start-card" id="start-card">
 <h2>Start the exercise</h2>
-<label for="studentName">Name</label>
-<input type="text" id="studentName" placeholder="Your name">
-<label for="studentClass">Class</label>
-<input type="text" id="studentClass" placeholder="Your class">
-<button id="startBtn" type="button">Start reading</button>
-<p id="startError" style="color:var(--bad);font-family:Helvetica,Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+<label for="student-name">Name</label>
+<input type="text" id="student-name" placeholder="Your name" autocomplete="name" onkeydown="startOnEnter(event)">
+<label for="student-class">Class</label>
+<input type="text" id="student-class" placeholder="Your class" onkeydown="startOnEnter(event)">
+<p class="start-error" id="start-error" role="alert"></p>
+<button type="button" onclick="startExercise()">Start reading</button>
 </div>
-<div id="quizArea" class="hidden">
-<p id="studentLine"></p>
+<div id="exercise" hidden>
+<p class="student-line"><span id="student-line"></span> · <span id="score" role="status"></span></p>
 <h2>Part I: Reading Passage — &quot;Going to Town&quot;</h2>
 <div class="passage">
 <p>[1]  First, Pa paid Mr. Fitch part of the money he owed Mr. Fitch for the boards that built the house. Then, he paid for the flour and sugar that Mr. Nelson had brought to Ma while Pa was gone. Next, Pa counted the money that was left, and he and Ma bought Mary’s shoes.</p>
@@ -81,105 +90,129 @@ footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,san
 <h2>Part II: Comprehension Questions (ISEE Middle Level)</h2>
 <section class="q" data-answer="D">
 <p class="stem">1. What does the order of Pa&#x27;s spending in paragraph 1 reveal about his character and values?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q1" value="A"> <strong>(A)</strong> He buys treats and clothes for his daughters before worrying about bills.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q1" value="B"> <strong>(B)</strong> He spends all his harvest money on lumber so he can build a larger barn.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q1" value="C"> <strong>(C)</strong> He prefers shopping at Mr. Oleson&#x27;s store rather than Mr. Fitch&#x27;s.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q1" value="D"> <strong>(D)</strong> He prioritizes honoring his debts to neighbors and storekeepers before spending what remains on his family&#x27;s needs.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q1" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> He buys treats and clothes for his daughters before worrying about bills.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q1" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> He spends all his harvest money on lumber so he can build a larger barn.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q1" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> He prefers shopping at Mr. Oleson&#x27;s store rather than Mr. Fitch&#x27;s.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q1" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> He prioritizes honoring his debts to neighbors and storekeepers before spending what remains on his family&#x27;s needs.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Character Values &amp; Sequence</p><p>Why it is correct: Paragraph [1] shows Pa&#x27;s strict integrity: &#x27;First,&#x27; he pays Mr. Fitch on the lumber debt; &#x27;Then,&#x27; he repays the flour and sugar Mr. Nelson brought; &#x27;Next,&#x27; he counts what is left to buy Mary&#x27;s shoes.</p>
 <p>Why other choices are incorrect: (A) Debts come strictly before family purchases. (B) He pays an existing lumber debt, not for a new barn. (C) They start at Mr. Fitch&#x27;s and go to Mr. Oleson&#x27;s only for Mary&#x27;s dress.</p></div>
 </section>
 <section class="q" data-answer="C">
 <p class="stem">2. How does Laura&#x27;s feeling in paragraph 2 shift by paragraph 7?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q2" value="A"> <strong>(A)</strong> From anger at Mr. Fitch to pride in choosing Mary&#x27;s gilt braid</label>
-<label class="opt" data-letter="B"><input type="radio" name="q2" value="B"> <strong>(B)</strong> From excitement about winter to disappointment that the flannel is brown instead of blue</label>
-<label class="opt" data-letter="C"><input type="radio" name="q2" value="C"> <strong>(C)</strong> From resentful envy over always getting hand-me-down shoes to speechless joy at getting her own new dress</label>
-<label class="opt" data-letter="D"><input type="radio" name="q2" value="D"> <strong>(D)</strong> From sadness over leaving the farm to eagerness to move into town</label>
+<label class="opt" data-letter="A"><input type="radio" name="q2" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> From anger at Mr. Fitch to pride in choosing Mary&#x27;s gilt braid</label>
+<label class="opt" data-letter="B"><input type="radio" name="q2" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> From excitement about winter to disappointment that the flannel is brown instead of blue</label>
+<label class="opt" data-letter="C"><input type="radio" name="q2" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> From resentful envy over always getting hand-me-down shoes to speechless joy at getting her own new dress</label>
+<label class="opt" data-letter="D"><input type="radio" name="q2" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> From sadness over leaving the farm to eagerness to move into town</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Emotional Arc</p><p>Why it is correct: In Paragraph [2], Laura feels &#x27;it was not fair that Mary was the oldest&#x27; because Laura always inherits old shoes. When Ma turns to buy &#x27;a dress for Laura&#x27; in golden-brown flannel with red braid, Laura is speechless with delight and her eyes dance with Pa&#x27;s (Paragraphs [4], [7]).</p>
 <p>Why other choices are incorrect: (B) Laura loves the golden-brown flannel. (A) and (D) are not in the text.</p></div>
 </section>
 <section class="q" data-answer="B">
 <p class="stem">3. Why does Nellie say &#x27;Your Pa’s not a storekeeper&#x27; in paragraph 12?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q3" value="A"> <strong>(A)</strong> She wants Laura to ask Mr. Fitch for a fur cape instead.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q3" value="B"> <strong>(B)</strong> She is flaunting her family&#x27;s wealth and social status to belittle Laura&#x27;s father.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q3" value="C"> <strong>(C)</strong> She is reminding Laura that Pa works as a carpenter in town.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q3" value="D"> <strong>(D)</strong> She is apologizing for having insulted the country girls earlier.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q3" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She wants Laura to ask Mr. Fitch for a fur cape instead.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q3" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She is flaunting her family&#x27;s wealth and social status to belittle Laura&#x27;s father.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q3" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She is reminding Laura that Pa works as a carpenter in town.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q3" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She is apologizing for having insulted the country girls earlier.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Inference &amp; Social Contrast</p><p>Why it is correct: After sniffing that the flannel is &#x27;all right for country folks&#x27; (Paragraph [11]), Nellie brags about her fur cape and says Pa &#x27;couldn&#x27;t buy you one&#x27; because he isn&#x27;t a storekeeper—directly attacking Pa&#x27;s poverty to hurt Laura.</p>
 <p>Why other choices are incorrect: (C), (A), and (D) are contradicted by Nellie&#x27;s mocking tone and laughter.</p></div>
 </section>
 <section class="q" data-answer="C">
 <p class="stem">4. Why does Laura choose to &#x27;turn her back&#x27; instead of speaking or hitting Nellie in paragraph 13?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q4" value="A"> <strong>(A)</strong> Ma signals her to go wait outside by the wagon.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q4" value="B"> <strong>(B)</strong> She is looking at the bolts of red braid on the counter behind her.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q4" value="C"> <strong>(C)</strong> She exercises self-control because she knows hitting is forbidden and she is too furious to trust her words.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q4" value="D"> <strong>(D)</strong> She agrees with Nellie that country dresses are inferior to fur capes.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q4" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Ma signals her to go wait outside by the wagon.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q4" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She is looking at the bolts of red braid on the counter behind her.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q4" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She exercises self-control because she knows hitting is forbidden and she is too furious to trust her words.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q4" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She agrees with Nellie that country dresses are inferior to fur capes.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Character Growth &amp; Self-Control</p><p>Why it is correct: Paragraph [13] notes &#x27;Laura dared not slap Nellie. She was so angry that she could not speak,&#x27; so she silently turns her back—showing growing restraint even under cruel provocation.</p>
 <p>Why other choices are incorrect: (B), (D), and (A) contradict the explicit emotional description in Paragraph [13].</p></div>
 </section>
 <section class="q" data-answer="B">
 <p class="stem">5. In paragraph 17, why does Ma &#x27;flash&#x27; back at Pa, &#x27;What about that new overcoat for yourself, Charles?&#x27;</p>
-<label class="opt" data-letter="A"><input type="radio" name="q5" value="A"> <strong>(A)</strong> She wants Pa to return Laura&#x27;s flannel so they can buy his coat instead.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q5" value="B"> <strong>(B)</strong> She playfully turns Pa&#x27;s own question back on him to expose that he made the exact same quiet sacrifice for the family.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q5" value="C"> <strong>(C)</strong> She believes a warm overcoat is unnecessary during Minnesota winters.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q5" value="D"> <strong>(D)</strong> She is annoyed that Pa forgot to buy his coat while at Mr. Fitch&#x27;s.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q5" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She wants Pa to return Laura&#x27;s flannel so they can buy his coat instead.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q5" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She playfully turns Pa&#x27;s own question back on him to expose that he made the exact same quiet sacrifice for the family.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q5" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She believes a warm overcoat is unnecessary during Minnesota winters.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q5" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She is annoyed that Pa forgot to buy his coat while at Mr. Fitch&#x27;s.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Tone &amp; Parallelism</p><p>Why it is correct: When Pa gently catches Ma skipping her grey challis (Paragraph [16]), Ma blushes and immediately points out that Pa skipped his new overcoat for the exact same reason—saving their money for the uncertain year ahead (Paragraphs [17]–[19]).</p>
 <p>Why other choices are incorrect: (D) She knows why he didn&#x27;t buy it. (C) Minnesota winters are brutal; Pa&#x27;s old coat is worn thin. (A) Ma would never take back her daughters&#x27; dresses.</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">6. Which contrast between the Olesons and the Ingalls family is most strongly highlighted by the final paragraphs (10–19)?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q6" value="A"> <strong>(A)</strong> Nellie equates love and worth with expensive possessions, whereas Ma and Pa show love through quiet mutual sacrifice.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q6" value="B"> <strong>(B)</strong> Mr. Oleson charges higher prices than Mr. Fitch for winter goods.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q6" value="C"> <strong>(C)</strong> Pa refuses to accept any help from storekeepers in town.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q6" value="D"> <strong>(D)</strong> Town families prefer blue clothing, whereas country families prefer brown.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q6" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Nellie equates love and worth with expensive possessions, whereas Ma and Pa show love through quiet mutual sacrifice.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q6" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> Mr. Oleson charges higher prices than Mr. Fitch for winter goods.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q6" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Pa refuses to accept any help from storekeepers in town.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q6" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Town families prefer blue clothing, whereas country families prefer brown.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Whole-Passage Synthesis &amp; Theme</p><p>Why it is correct: Nellie measures Pa&#x27;s worth by his inability to buy a fur cape (Paragraph [12]). By contrast, Ma and Pa quietly give up their own needed clothes (the grey challis and overcoat) so their daughters can have new shoes and dresses and the family can survive the coming grasshopper year.</p>
 <p>Why other choices are incorrect: (D) Mary chooses dark blue flannel. (B) Prices are not compared. (C) Pa gladly buys from both stores.</p></div>
 </section>
 <div class="controls">
-<button type="button" onclick="checkAnswers()">Check answers</button>
 <button type="button" class="secondary" onclick="resetQuiz()">Retry / reset</button>
-<span id="score" role="status"></span>
+<span id="final-score" role="status"></span>
 </div>
 </div>
-<footer>On the Banks of Plum Creek — ISEE Middle Level intensive reading practice, Chapter 30 of 41.<br>M2 Education · Teacher Elise</footer>
+<footer>On the Banks of Plum Creek by Laura Ingalls Wilder — ISEE Middle Level intensive reading practice, Chapter 30 of 41.<br>M2 Education · Teacher Elise</footer>
 </div><script>
-function checkAnswers(){
-  var qs=document.querySelectorAll('.q');var score=0;
-  qs.forEach(function(q){
-    var ans=q.getAttribute('data-answer');
-    var sel=q.querySelector('input[type=radio]:checked');
-    var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
-    q.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-    var correctLabel=q.querySelector('label.opt[data-letter="'+ans+'"]');
-    if(correctLabel)correctLabel.classList.add('correct');
-    if(sel&&sel.value===ans){score++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
-    else{
-      if(sel){var sl=q.querySelector('label.opt[data-letter="'+sel.value+'"]');if(sl)sl.classList.add('incorrect');
-        verdict.textContent='\u2717 Incorrect \u2014 you chose ('+sel.value+'); correct answer is ('+ans+')';}
-      else{verdict.textContent='\u2717 Not answered \u2014 correct answer is ('+ans+')';}
-      verdict.className='verdict bad';
-    }
-    fb.classList.add('show');
-  });
-  document.getElementById('score').textContent='Score: '+score+' / '+qs.length;
-  document.getElementById('score').scrollIntoView({behavior:'smooth',block:'center'});
+var answeredCount=0;var scoreCount=0;var exerciseStarted=false;
+function totalQuestions(){return document.querySelectorAll('.q').length;}
+function studentLabel(){
+  var n=document.getElementById('student-name').value.trim();
+  var c=document.getElementById('student-class').value.trim();
+  return n+(c?' ('+c+')':'');
 }
-function resetQuiz(){
-  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;});
-  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
-  document.getElementById('score').textContent='';
-  window.scrollTo({top:0,behavior:'smooth'});
+function updateScore(){
+  var total=totalQuestions();
+  var text='Score: '+scoreCount+' / '+total+' \u00b7 Answered: '+answeredCount+'/'+total;
+  document.getElementById('score').textContent=text;
+  var fin=document.getElementById('final-score');
+  if(answeredCount===total&&total>0){fin.textContent=studentLabel()+' \u2014 Score: '+scoreCount+' / '+total;}
+  else{fin.textContent=text;}
 }
-
-document.getElementById("startBtn").onclick = function(){
-  var name = document.getElementById("studentName").value.trim();
-  var cls = document.getElementById("studentClass").value.trim();
-  if (!name || !cls) {
-    document.getElementById("startError").style.display = "block";
+function startExercise(){
+  var name=document.getElementById('student-name');
+  var cls=document.getElementById('student-class');
+  var err=document.getElementById('start-error');
+  if(!name.value.trim()||!cls.value.trim()){
+    err.textContent='Please enter your name and class before starting.';
+    err.classList.add('show');
+    (!name.value.trim()?name:cls).focus();
     return;
   }
-  document.getElementById("studentLine").textContent = name + " · " + cls;
-  document.getElementById("studentCard").classList.add("hidden");
-  document.getElementById("quizArea").classList.remove("hidden");
-  window.scrollTo(0, 0);
-};
+  err.classList.remove('show');
+  exerciseStarted=true;
+  document.getElementById('start-card').style.display='none';
+  document.getElementById('exercise').hidden=false;
+  document.getElementById('student-line').textContent=studentLabel();
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function startOnEnter(event){if(event.key==='Enter'){event.preventDefault();startExercise();}}
+function answerQuestion(input){
+  if(!exerciseStarted)return;
+  var q=input.closest('.q');
+  if(!q||q.getAttribute('data-done')==='1')return;
+  q.setAttribute('data-done','1');
+  var ans=q.getAttribute('data-answer');
+  var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
+  q.querySelectorAll('label.opt').forEach(function(l){
+    l.classList.add('locked');
+    if(l.getAttribute('data-letter')===ans)l.classList.add('correct');
+  });
+  q.querySelectorAll('input[type=radio]').forEach(function(r){r.disabled=true;});
+  answeredCount++;
+  if(input.value===ans){scoreCount++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
+  else{
+    var chosen=q.querySelector('label.opt[data-letter="'+input.value+'"]');
+    if(chosen)chosen.classList.add('incorrect');
+    verdict.textContent='\u2717 Incorrect \u2014 you chose ('+input.value+'); correct answer is ('+ans+')';
+    verdict.className='verdict bad';
+  }
+  fb.classList.add('show');
+  updateScore();
+}
+function resetQuiz(){
+  answeredCount=0;scoreCount=0;
+  document.querySelectorAll('.q').forEach(function(q){q.removeAttribute('data-done');});
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;r.disabled=false;});
+  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect','locked');});
+  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
 </script></body></html>

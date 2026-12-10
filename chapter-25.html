@@ -33,29 +33,38 @@ button.secondary{background:#fff;color:var(--accent);border:1px solid var(--acce
 .card .name{font-size:19px;font-weight:bold;margin:4px 0}
 .card .meta{font-size:14px;color:#666;font-family:Helvetica,Arial,sans-serif}
 footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,sans-serif}
-
-.hidden{display:none}
-#studentCard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
-#studentCard h2{margin-top:0}
-#studentCard label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:12px 0 4px}
-#studentCard input[type=text]{width:100%;max-width:340px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:Georgia,'Times New Roman',serif}
-#studentCard button{margin-top:16px}
-#studentLine{font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:0 0 4px}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 6px;font-weight:bold}
+.meta-line{text-align:center;color:#666;font-family:Helvetica,Arial,sans-serif;font-size:15px;margin:0 0 18px}
+.start-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:28px 0;font-family:Helvetica,Arial,sans-serif}
+.start-card h2{border:0;margin:0 0 18px;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.start-card label{display:block;font-weight:bold;margin:14px 0 6px}
+.start-card input[type=text]{width:100%;font-size:17px;padding:13px 15px;border:1px solid var(--line);border-radius:9px;font-family:inherit;background:#fff;color:var(--ink)}
+.start-card button{margin-top:22px}
+.start-error{display:none;color:var(--bad);font-weight:bold;margin:14px 0 0}
+.start-error.show{display:block}
+.student-line{font-family:Helvetica,Arial,sans-serif;font-weight:bold;color:var(--accent2);margin:24px 0 0}
+label.opt.locked{cursor:default}
+label.opt.locked:hover{border-color:var(--line)}
+label.opt.correct:hover{border-color:var(--good)}
+label.opt.incorrect:hover{border-color:var(--bad)}
 </style></head><body><div class="wrap">
-<h1>Intensive Reading Comprehension: Chapter 25</h1>
+<p class="kicker">M2 Education · Teacher Elise · ISEE Middle Level</p>
+<h1>Reading Comprehension Exercise: On the Banks of Plum Creek</h1>
+<p class="subtitle">Intensive Reading Comprehension: Chapter 25 — The Glittering Cloud</p>
+<p class="meta-line">Chapter 25 · Laura Ingalls Wilder · 6 questions</p>
 <p class="subtitle">On the Banks of Plum Creek by Laura Ingalls Wilder  |  ISEE Middle Level (Difficult)</p>
-<div class="directions">Directions: Read the following extract from Chapter 25 (&quot;The Glittering Cloud&quot;) carefully, then answer the six multiple-choice questions that follow. Refer to the numbered paragraphs [1], [2], etc., when checking your evidence.</div>
-<div id="studentCard">
+<div class="directions">Directions: Read the following extract from Chapter 25 (&quot;The Glittering Cloud&quot;) carefully, then answer the six multiple-choice questions that follow. Refer to the numbered paragraphs [1], [2], etc., when checking your evidence. Click any option (A–D) for immediate answer verification and a full explanation. Your score updates as you progress.</div>
+<div class="start-card" id="start-card">
 <h2>Start the exercise</h2>
-<label for="studentName">Name</label>
-<input type="text" id="studentName" placeholder="Your name">
-<label for="studentClass">Class</label>
-<input type="text" id="studentClass" placeholder="Your class">
-<button id="startBtn" type="button">Start reading</button>
-<p id="startError" style="color:var(--bad);font-family:Helvetica,Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+<label for="student-name">Name</label>
+<input type="text" id="student-name" placeholder="Your name" autocomplete="name" onkeydown="startOnEnter(event)">
+<label for="student-class">Class</label>
+<input type="text" id="student-class" placeholder="Your class" onkeydown="startOnEnter(event)">
+<p class="start-error" id="start-error" role="alert"></p>
+<button type="button" onclick="startExercise()">Start reading</button>
 </div>
-<div id="quizArea" class="hidden">
-<p id="studentLine"></p>
+<div id="exercise" hidden>
+<p class="student-line"><span id="student-line"></span> · <span id="score" role="status"></span></p>
 <h2>Part I: Reading Passage — &quot;The Glittering Cloud&quot;</h2>
 <div class="passage">
 <p>[1]  She sat facing the open door and the sunshine streaming through it. Something seemed to dim the sunshine. Laura rubbed her eyes and looked again. The sunshine really was dim. It grew dimmer until there was no sunshine.</p>
@@ -77,105 +86,129 @@ footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,san
 <h2>Part II: Comprehension Questions (ISEE Middle Level)</h2>
 <section class="q" data-answer="C">
 <p class="stem">1. How does the author build suspense in paragraphs 1–6 before revealing what the cloud actually is?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q1" value="A"> <strong>(A)</strong> By describing thunder and lightning flashes far across the prairie</label>
-<label class="opt" data-letter="B"><input type="radio" name="q1" value="B"> <strong>(B)</strong> By having Ma explain that grasshoppers always arrive after a dry summer</label>
-<label class="opt" data-letter="C"><input type="radio" name="q1" value="C"> <strong>(C)</strong> By describing the sudden dimming of light, unnatural stillness, Jack&#x27;s frightened whining, and the &#x27;glittering&#x27; snowflake-like particles</label>
-<label class="opt" data-letter="D"><input type="radio" name="q1" value="D"> <strong>(D)</strong> By showing Pa immediately hitching the horses before the cloud even reaches the sun</label>
+<label class="opt" data-letter="A"><input type="radio" name="q1" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> By describing thunder and lightning flashes far across the prairie</label>
+<label class="opt" data-letter="B"><input type="radio" name="q1" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> By having Ma explain that grasshoppers always arrive after a dry summer</label>
+<label class="opt" data-letter="C"><input type="radio" name="q1" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> By describing the sudden dimming of light, unnatural stillness, Jack&#x27;s frightened whining, and the &#x27;glittering&#x27; snowflake-like particles</label>
+<label class="opt" data-letter="D"><input type="radio" name="q1" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> By showing Pa immediately hitching the horses before the cloud even reaches the sun</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Author&#x27;s Craft &amp; Suspense</p><p>Why it is correct: The author delays naming the swarm, using eerie sensory clues—dimming sunshine, &#x27;queer&#x27; light, windless heat, Jack&#x27;s hair standing up and his &#x27;growl and a whine,&#x27; and a fast-moving cloud of &#x27;flickering,&#x27; snowflake-like particles (Paragraphs [1]–[6]).</p>
 <p>Why other choices are incorrect: (B) Neither Ma nor Pa knows what the cloud is at first (&#x27;What do you make of that, Caroline?&#x27;). (D) Pa hitches the horses only in Paragraph [14]. (A) There is no thunder or lightning.</p></div>
 </section>
 <section class="q" data-answer="D">
 <p class="stem">2. In paragraph 8, why does the author repeat and shorten the sentences: &#x27;The cloud was hailing grasshoppers. The cloud was grasshoppers.&#x27;?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q2" value="A"> <strong>(A)</strong> To suggest that the grasshoppers are harmlessly passing overhead</label>
-<label class="opt" data-letter="B"><input type="radio" name="q2" value="B"> <strong>(B)</strong> To imitate the slow, gentle drifting of snowflakes onto the prairie</label>
-<label class="opt" data-letter="C"><input type="radio" name="q2" value="C"> <strong>(C)</strong> To show that Laura is confused and thinks it is actually snowing</label>
-<label class="opt" data-letter="D"><input type="radio" name="q2" value="D"> <strong>(D)</strong> To emphasize the shocking realization that the entire sky-filling cloud consists of living insects</label>
+<label class="opt" data-letter="A"><input type="radio" name="q2" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> To suggest that the grasshoppers are harmlessly passing overhead</label>
+<label class="opt" data-letter="B"><input type="radio" name="q2" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> To imitate the slow, gentle drifting of snowflakes onto the prairie</label>
+<label class="opt" data-letter="C"><input type="radio" name="q2" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> To show that Laura is confused and thinks it is actually snowing</label>
+<label class="opt" data-letter="D"><input type="radio" name="q2" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> To emphasize the shocking realization that the entire sky-filling cloud consists of living insects</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Sentence Structure &amp; Effect</p><p>Why it is correct: The short, blunt repetition delivers the jolt of realization—what looked like a weather cloud is literally a solid mass of millions of grasshoppers.</p>
 <p>Why other choices are incorrect: (C) She immediately sees &#x27;the largest grasshopper she had ever seen&#x27; (Paragraph [7]). (B) and (A) They fall &#x27;thudding down like hail,&#x27; not gently or harmlessly.</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">3. In paragraph 13, why does the author contrast hearing one grasshopper eat with hearing &#x27;millions and millions of grasshoppers&#x27;?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q3" value="A"> <strong>(A)</strong> To convey the terrifying scale of the swarm by showing how tiny individual noises combine into an audible roar</label>
-<label class="opt" data-letter="B"><input type="radio" name="q3" value="B"> <strong>(B)</strong> To explain why Pa could not hear Ma calling him from the house</label>
-<label class="opt" data-letter="C"><input type="radio" name="q3" value="C"> <strong>(C)</strong> To remind readers of the pleasant summer afternoon when Laura fed a single grasshopper</label>
-<label class="opt" data-letter="D"><input type="radio" name="q3" value="D"> <strong>(D)</strong> To prove that Laura has unusually sharp hearing compared to Mary and Ma</label>
+<label class="opt" data-letter="A"><input type="radio" name="q3" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> To convey the terrifying scale of the swarm by showing how tiny individual noises combine into an audible roar</label>
+<label class="opt" data-letter="B"><input type="radio" name="q3" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> To explain why Pa could not hear Ma calling him from the house</label>
+<label class="opt" data-letter="C"><input type="radio" name="q3" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> To remind readers of the pleasant summer afternoon when Laura fed a single grasshopper</label>
+<label class="opt" data-letter="D"><input type="radio" name="q3" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> To prove that Laura has unusually sharp hearing compared to Mary and Ma</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Compare &amp; Contrast / Imagery</p><p>Why it is correct: Normally a single grasshopper&#x27;s nibbling is nearly silent, so being able to hear &#x27;one big sound made of tiny nips and snips and gnawings&#x27; (Paragraphs [11], [13]) underscores the staggering, overwhelming number of insects devouring the land.</p>
 <p>Why other choices are incorrect: (D) Everyone can hear it. (C) The comparison highlights horror, not nostalgia. (B) Ma is outside helping Pa, not calling from the house.</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">4. Why do Pa and Ma pitch &#x27;old dirty hay from the manure-pile&#x27; around the wheat-field and light it (paragraphs 14–15)?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q4" value="A"> <strong>(A)</strong> They hope thick, smoldering smoke will drive the grasshoppers away from the ripening wheat.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q4" value="B"> <strong>(B)</strong> They are clearing the stable yard to make room for the horses.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q4" value="C"> <strong>(C)</strong> They need a bright fire so they can see through the darkness.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q4" value="D"> <strong>(D)</strong> They want to burn down the wheat-field so the grasshoppers will leave the farm.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q4" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> They hope thick, smoldering smoke will drive the grasshoppers away from the ripening wheat.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q4" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> They are clearing the stable yard to make room for the horses.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q4" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> They need a bright fire so they can see through the darkness.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q4" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> They want to burn down the wheat-field so the grasshoppers will leave the farm.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Inference &amp; Problem-Solving</p><p>Why it is correct: Dirty, damp hay from a manure pile creates heavy &#x27;smudge&#x27; smoke rather than clean flames (Paragraph [15]); Pa and Ma circle the wheat-field with smoking piles to try to suffocate or drive off the insects before they eat the crop.</p>
 <p>Why other choices are incorrect: (D) They are desperately trying to *save* the wheat, not burn it. (B) and (C) do not explain why they surround the wheat-field with smoke.</p></div>
 </section>
 <section class="q" data-answer="B">
 <p class="stem">5. How do Mary&#x27;s and Laura&#x27;s immediate reactions to the falling grasshoppers differ in paragraph 9?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q5" value="A"> <strong>(A)</strong> Mary helps Ma shut the windows, whereas Laura runs straight to the stable to hitch the horses.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q5" value="B"> <strong>(B)</strong> Mary runs screaming into the house, whereas Laura tries to fight them off outdoors before joining Pa at the door.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q5" value="C"> <strong>(C)</strong> Mary stays calm and watches from the porch, whereas Laura hides under the bed.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q5" value="D"> <strong>(D)</strong> Both girls immediately run into the cellar to escape the noise.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q5" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Mary helps Ma shut the windows, whereas Laura runs straight to the stable to hitch the horses.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q5" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> Mary runs screaming into the house, whereas Laura tries to fight them off outdoors before joining Pa at the door.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q5" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Mary stays calm and watches from the porch, whereas Laura hides under the bed.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q5" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Both girls immediately run into the cellar to escape the noise.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Character Comparison</p><p>Why it is correct: Paragraph [9] states that Laura &#x27;tried to beat them off&#x27; and walked through them to stand beside Pa at the door (Paragraph [10]), whereas &#x27;Mary ran screaming into the house.&#x27;</p>
 <p>Why other choices are incorrect: (A) Ma slams the windows, and Pa hitches the horses. (C) and (D) are contradicted by the text.</p></div>
 </section>
 <section class="q" data-answer="B">
 <p class="stem">6. In paragraph 15, the word &#x27;smudge&#x27; most nearly refers to:</p>
-<label class="opt" data-letter="A"><input type="radio" name="q6" value="A"> <strong>(A)</strong> a sudden burst of bright flames</label>
-<label class="opt" data-letter="B"><input type="radio" name="q6" value="B"> <strong>(B)</strong> a thick, dark cloud of stifling smoke</label>
-<label class="opt" data-letter="C"><input type="radio" name="q6" value="C"> <strong>(C)</strong> a dirty fingerprint on a windowpane</label>
-<label class="opt" data-letter="D"><input type="radio" name="q6" value="D"> <strong>(D)</strong> a muddy trail left by wagon wheels</label>
+<label class="opt" data-letter="A"><input type="radio" name="q6" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> a sudden burst of bright flames</label>
+<label class="opt" data-letter="B"><input type="radio" name="q6" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> a thick, dark cloud of stifling smoke</label>
+<label class="opt" data-letter="C"><input type="radio" name="q6" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> a dirty fingerprint on a windowpane</label>
+<label class="opt" data-letter="D"><input type="radio" name="q6" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> a muddy trail left by wagon wheels</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Vocabulary in Context</p><p>Why it is correct: After Ma lights the piles of old dirty hay, &#x27;a thread of smoke rose from it and spread&#x27; until &#x27;a smudge of smoke hid the field&#x27; (Paragraph [15]), meaning a dense, hovering pall of smoke.</p>
 <p>Why other choices are incorrect: (C) and (D) do not fit &#x27;smudge of smoke.&#x27; (A) Dirty hay produces heavy smoke rather than bright flames.</p></div>
 </section>
 <div class="controls">
-<button type="button" onclick="checkAnswers()">Check answers</button>
 <button type="button" class="secondary" onclick="resetQuiz()">Retry / reset</button>
-<span id="score" role="status"></span>
+<span id="final-score" role="status"></span>
 </div>
 </div>
-<footer>On the Banks of Plum Creek — ISEE Middle Level intensive reading practice, Chapter 25 of 41.<br>M2 Education · Teacher Elise</footer>
+<footer>On the Banks of Plum Creek by Laura Ingalls Wilder — ISEE Middle Level intensive reading practice, Chapter 25 of 41.<br>M2 Education · Teacher Elise</footer>
 </div><script>
-function checkAnswers(){
-  var qs=document.querySelectorAll('.q');var score=0;
-  qs.forEach(function(q){
-    var ans=q.getAttribute('data-answer');
-    var sel=q.querySelector('input[type=radio]:checked');
-    var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
-    q.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-    var correctLabel=q.querySelector('label.opt[data-letter="'+ans+'"]');
-    if(correctLabel)correctLabel.classList.add('correct');
-    if(sel&&sel.value===ans){score++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
-    else{
-      if(sel){var sl=q.querySelector('label.opt[data-letter="'+sel.value+'"]');if(sl)sl.classList.add('incorrect');
-        verdict.textContent='\u2717 Incorrect \u2014 you chose ('+sel.value+'); correct answer is ('+ans+')';}
-      else{verdict.textContent='\u2717 Not answered \u2014 correct answer is ('+ans+')';}
-      verdict.className='verdict bad';
-    }
-    fb.classList.add('show');
-  });
-  document.getElementById('score').textContent='Score: '+score+' / '+qs.length;
-  document.getElementById('score').scrollIntoView({behavior:'smooth',block:'center'});
+var answeredCount=0;var scoreCount=0;var exerciseStarted=false;
+function totalQuestions(){return document.querySelectorAll('.q').length;}
+function studentLabel(){
+  var n=document.getElementById('student-name').value.trim();
+  var c=document.getElementById('student-class').value.trim();
+  return n+(c?' ('+c+')':'');
 }
-function resetQuiz(){
-  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;});
-  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
-  document.getElementById('score').textContent='';
-  window.scrollTo({top:0,behavior:'smooth'});
+function updateScore(){
+  var total=totalQuestions();
+  var text='Score: '+scoreCount+' / '+total+' \u00b7 Answered: '+answeredCount+'/'+total;
+  document.getElementById('score').textContent=text;
+  var fin=document.getElementById('final-score');
+  if(answeredCount===total&&total>0){fin.textContent=studentLabel()+' \u2014 Score: '+scoreCount+' / '+total;}
+  else{fin.textContent=text;}
 }
-
-document.getElementById("startBtn").onclick = function(){
-  var name = document.getElementById("studentName").value.trim();
-  var cls = document.getElementById("studentClass").value.trim();
-  if (!name || !cls) {
-    document.getElementById("startError").style.display = "block";
+function startExercise(){
+  var name=document.getElementById('student-name');
+  var cls=document.getElementById('student-class');
+  var err=document.getElementById('start-error');
+  if(!name.value.trim()||!cls.value.trim()){
+    err.textContent='Please enter your name and class before starting.';
+    err.classList.add('show');
+    (!name.value.trim()?name:cls).focus();
     return;
   }
-  document.getElementById("studentLine").textContent = name + " · " + cls;
-  document.getElementById("studentCard").classList.add("hidden");
-  document.getElementById("quizArea").classList.remove("hidden");
-  window.scrollTo(0, 0);
-};
+  err.classList.remove('show');
+  exerciseStarted=true;
+  document.getElementById('start-card').style.display='none';
+  document.getElementById('exercise').hidden=false;
+  document.getElementById('student-line').textContent=studentLabel();
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function startOnEnter(event){if(event.key==='Enter'){event.preventDefault();startExercise();}}
+function answerQuestion(input){
+  if(!exerciseStarted)return;
+  var q=input.closest('.q');
+  if(!q||q.getAttribute('data-done')==='1')return;
+  q.setAttribute('data-done','1');
+  var ans=q.getAttribute('data-answer');
+  var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
+  q.querySelectorAll('label.opt').forEach(function(l){
+    l.classList.add('locked');
+    if(l.getAttribute('data-letter')===ans)l.classList.add('correct');
+  });
+  q.querySelectorAll('input[type=radio]').forEach(function(r){r.disabled=true;});
+  answeredCount++;
+  if(input.value===ans){scoreCount++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
+  else{
+    var chosen=q.querySelector('label.opt[data-letter="'+input.value+'"]');
+    if(chosen)chosen.classList.add('incorrect');
+    verdict.textContent='\u2717 Incorrect \u2014 you chose ('+input.value+'); correct answer is ('+ans+')';
+    verdict.className='verdict bad';
+  }
+  fb.classList.add('show');
+  updateScore();
+}
+function resetQuiz(){
+  answeredCount=0;scoreCount=0;
+  document.querySelectorAll('.q').forEach(function(q){q.removeAttribute('data-done');});
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;r.disabled=false;});
+  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect','locked');});
+  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
 </script></body></html>

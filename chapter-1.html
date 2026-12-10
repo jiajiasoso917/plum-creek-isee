@@ -33,29 +33,38 @@ button.secondary{background:#fff;color:var(--accent);border:1px solid var(--acce
 .card .name{font-size:19px;font-weight:bold;margin:4px 0}
 .card .meta{font-size:14px;color:#666;font-family:Helvetica,Arial,sans-serif}
 footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,sans-serif}
-
-.hidden{display:none}
-#studentCard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
-#studentCard h2{margin-top:0}
-#studentCard label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:12px 0 4px}
-#studentCard input[type=text]{width:100%;max-width:340px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:Georgia,'Times New Roman',serif}
-#studentCard button{margin-top:16px}
-#studentLine{font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;margin:0 0 4px}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 6px;font-weight:bold}
+.meta-line{text-align:center;color:#666;font-family:Helvetica,Arial,sans-serif;font-size:15px;margin:0 0 18px}
+.start-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:28px 0;font-family:Helvetica,Arial,sans-serif}
+.start-card h2{border:0;margin:0 0 18px;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.start-card label{display:block;font-weight:bold;margin:14px 0 6px}
+.start-card input[type=text]{width:100%;font-size:17px;padding:13px 15px;border:1px solid var(--line);border-radius:9px;font-family:inherit;background:#fff;color:var(--ink)}
+.start-card button{margin-top:22px}
+.start-error{display:none;color:var(--bad);font-weight:bold;margin:14px 0 0}
+.start-error.show{display:block}
+.student-line{font-family:Helvetica,Arial,sans-serif;font-weight:bold;color:var(--accent2);margin:24px 0 0}
+label.opt.locked{cursor:default}
+label.opt.locked:hover{border-color:var(--line)}
+label.opt.correct:hover{border-color:var(--good)}
+label.opt.incorrect:hover{border-color:var(--bad)}
 </style></head><body><div class="wrap">
-<h1>On the Banks of Plum Creek — Chapter 1 Intensive Reading</h1>
+<p class="kicker">M2 Education · Teacher Elise · ISEE Middle Level</p>
+<h1>Reading Comprehension Exercise: On the Banks of Plum Creek</h1>
+<p class="subtitle">On the Banks of Plum Creek — Chapter 1 Intensive Reading — The Door in the Ground</p>
+<p class="meta-line">Chapter 1 · Laura Ingalls Wilder · 6 questions</p>
 <p class="subtitle">ISEE Middle Level Comprehension Practice (Difficult)  •  Source: Chapter 1 (&quot;The Door in the Ground&quot;)</p>
-<div class="directions">Directions: Read the following excerpt from Chapter 1 of On the Banks of Plum Creek by Laura Ingalls Wilder carefully. Then choose the best answer for each of the six questions based on what is stated or implied in the passage.</div>
-<div id="studentCard">
+<div class="directions">Directions: Read the following excerpt from Chapter 1 of On the Banks of Plum Creek by Laura Ingalls Wilder carefully. Then choose the best answer for each of the six questions based on what is stated or implied in the passage. Click any option (A–D) for immediate answer verification and a full explanation. Your score updates as you progress.</div>
+<div class="start-card" id="start-card">
 <h2>Start the exercise</h2>
-<label for="studentName">Name</label>
-<input type="text" id="studentName" placeholder="Your name">
-<label for="studentClass">Class</label>
-<input type="text" id="studentClass" placeholder="Your class">
-<button id="startBtn" type="button">Start reading</button>
-<p id="startError" style="color:var(--bad);font-family:Helvetica,Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+<label for="student-name">Name</label>
+<input type="text" id="student-name" placeholder="Your name" autocomplete="name" onkeydown="startOnEnter(event)">
+<label for="student-class">Class</label>
+<input type="text" id="student-class" placeholder="Your class" onkeydown="startOnEnter(event)">
+<p class="start-error" id="start-error" role="alert"></p>
+<button type="button" onclick="startExercise()">Start reading</button>
 </div>
-<div id="quizArea" class="hidden">
-<p id="studentLine"></p>
+<div id="exercise" hidden>
+<p class="student-line"><span id="student-line"></span> · <span id="score" role="status"></span></p>
 <h2>Part I: Reading Passage</h2>
 <div class="passage">
 <p>(1) He told Ma that he had traded Pet and Patty for Mr. Hanson’s land. He had traded Bunny, the mule-colt, and the wagon-cover for Mr. Hanson’s crops and his oxen.</p>
@@ -74,105 +83,129 @@ footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,san
 <h2>Part II: Intensive Reading Comprehension Questions</h2>
 <section class="q" data-answer="B">
 <p class="stem">1. Which of the following best describes the primary focus of this passage?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q1" value="A"> <strong>(A)</strong> A detailed comparison between Norwegian farming methods and American frontier farming</label>
-<label class="opt" data-letter="B"><input type="radio" name="q1" value="B"> <strong>(B)</strong> The practical sacrifices and mixed emotions involved in settling into a new homestead</label>
-<label class="opt" data-letter="C"><input type="radio" name="q1" value="C"> <strong>(C)</strong> A young girl’s anger at her father for breaking a promise about buying new horses</label>
-<label class="opt" data-letter="D"><input type="radio" name="q1" value="D"> <strong>(D)</strong> A family’s debate over whether to continue traveling west or return to their old home</label>
+<label class="opt" data-letter="A"><input type="radio" name="q1" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> A detailed comparison between Norwegian farming methods and American frontier farming</label>
+<label class="opt" data-letter="B"><input type="radio" name="q1" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> The practical sacrifices and mixed emotions involved in settling into a new homestead</label>
+<label class="opt" data-letter="C"><input type="radio" name="q1" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> A young girl’s anger at her father for breaking a promise about buying new horses</label>
+<label class="opt" data-letter="D"><input type="radio" name="q1" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> A family’s debate over whether to continue traveling west or return to their old home</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Main Idea / Primary Focus</p><p>Synthesizes Pa’s trade, Ma’s reaction, and Laura’s quiet grief.</p><p>Explanation: The passage centers on Pa’s trade of the family’s ponies, mule-colt, and wagon-cover for land, crops, and oxen; Ma’s initial shock at living in a dugout before accepting it as snug for winter; and Laura’s quiet sorrow over losing Pet, Patty, and Bunny despite Pa’s hopeful promises.</p>
 <p>Why other choices are incorrect: (D) They are settling here, not debating turning back. (A) Pa only briefly remarks that Norwegians are clean and wonders about Mr. Hanson’s thin wheat. (C) Laura is sad and quiet, not angry about a broken promise.</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">2. Based on the passage, why is Laura quiet and not hungry during supper?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q2" value="A"> <strong>(A)</strong> She is deeply saddened by the trade of the family’s ponies and mule-colt.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q2" value="B"> <strong>(B)</strong> She is frightened by the darkness and the unfamiliar creek bank.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q2" value="C"> <strong>(C)</strong> She is worried that the dugout will not be warm enough for winter.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q2" value="D"> <strong>(D)</strong> She is exhausted from walking beside the wagon all day.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q2" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> She is deeply saddened by the trade of the family’s ponies and mule-colt.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q2" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> She is frightened by the darkness and the unfamiliar creek bank.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q2" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> She is worried that the dugout will not be warm enough for winter.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q2" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> She is exhausted from walking beside the wagon all day.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Cause &amp; Effect / Inference</p><p>Connects Laura’s silence at supper to losing Pet, Patty, and Bunny.</p><p>Explanation: Immediately after Pa tells Ma that he traded Pet, Patty, and Bunny for the land, crops, and oxen, the text notes that Laura was quiet, did not want to play, and was not hungry. Later, she struggles not to cry and asks Pa if he really had to give up Pet and Patty.</p>
 <p>Why other choices are incorrect: Neither exhaustion (D), fear of the dark (B), nor worry about winter warmth (C) is given as the reason for her silence at supper.</p></div>
 </section>
 <section class="q" data-answer="A">
 <p class="stem">3. In paragraph 6, when Pa says there is &quot;not a tree or a rock to contend with,&quot; the phrase &quot;contend with&quot; most nearly means:</p>
-<label class="opt" data-letter="A"><input type="radio" name="q3" value="A"> <strong>(A)</strong> struggle against</label>
-<label class="opt" data-letter="B"><input type="radio" name="q3" value="B"> <strong>(B)</strong> argue about</label>
-<label class="opt" data-letter="C"><input type="radio" name="q3" value="C"> <strong>(C)</strong> rely upon</label>
-<label class="opt" data-letter="D"><input type="radio" name="q3" value="D"> <strong>(D)</strong> search for</label>
+<label class="opt" data-letter="A"><input type="radio" name="q3" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> struggle against</label>
+<label class="opt" data-letter="B"><input type="radio" name="q3" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> argue about</label>
+<label class="opt" data-letter="C"><input type="radio" name="q3" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> rely upon</label>
+<label class="opt" data-letter="D"><input type="radio" name="q3" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> search for</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Vocabulary in Context</p><p>&quot;Contend with&quot; means to deal with or struggle against obstacles.</p><p>Explanation: Pa is praising the land as &quot;great wheat country&quot; because it is &quot;Rich, level land&quot; without trees or rocks to get in the way of plowing. In this context, &quot;contend with&quot; means to deal with or struggle against as an obstacle.</p>
 <p>Why other choices are incorrect: (B) &quot;Argue about&quot; is a different sense of contend that does not fit trees and rocks; (C) and (D) reverse the positive meaning of having no obstacles.</p></div>
 </section>
 <section class="q" data-answer="C">
 <p class="stem">4. Which statement best contrasts Ma’s attitude with Pa’s attitude toward their new situation?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q4" value="A"> <strong>(A)</strong> Ma is bitter toward Mr. Hanson for leaving a thin crop, whereas Pa admires Mr. Hanson’s farming skills.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q4" value="B"> <strong>(B)</strong> Ma insists on building a fine house before winter arrives, whereas Pa prefers living in the dugout permanently.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q4" value="C"> <strong>(C)</strong> Ma is initially dismayed by the dugout but accepts its practicality, whereas Pa is enthusiastically optimistic about their future prosperity.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q4" value="D"> <strong>(D)</strong> Ma is eager to begin farming wheat immediately, whereas Pa doubts whether the land will produce a good crop.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q4" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Ma is bitter toward Mr. Hanson for leaving a thin crop, whereas Pa admires Mr. Hanson’s farming skills.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q4" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> Ma insists on building a fine house before winter arrives, whereas Pa prefers living in the dugout permanently.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q4" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Ma is initially dismayed by the dugout but accepts its practicality, whereas Pa is enthusiastically optimistic about their future prosperity.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q4" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Ma is eager to begin farming wheat immediately, whereas Pa doubts whether the land will produce a good crop.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Compare &amp; Contrast</p><p>Contrasts Ma’s practical acceptance with Pa’s rosy optimism.</p><p>Explanation: Ma reacts with dismay to the idea of a dugout (&quot;We’ve never had to live in a dugout yet&quot;), though she acknowledges it will be nice to be settled before snow flies. Pa, by contrast, focuses enthusiastically on the future—promising a fine house, horses, a buggy, and &quot;more money than we’ve ever had.&quot;</p>
 <p>Why other choices are incorrect: (D) Pa is the one eager to farm wheat. (A) Pa merely speculates that it was a dry season or Hanson is no farmer. (B) Pa states the dugout is &quot;only till I harvest the first wheat crop.&quot;</p></div>
 </section>
 <section class="q" data-answer="B">
 <p class="stem">5. Why does the author most likely include the description of Pet, Patty, and Bunny eating grass &quot;peacefully&quot; under the stars in paragraph 7?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q5" value="A"> <strong>(A)</strong> To show that the animals prefer Minnesota prairie grass over the food they ate on the trail</label>
-<label class="opt" data-letter="B"><input type="radio" name="q5" value="B"> <strong>(B)</strong> To create a poignant contrast between the animals’ innocent calm and Laura’s quiet heartbreak</label>
-<label class="opt" data-letter="C"><input type="radio" name="q5" value="C"> <strong>(C)</strong> To suggest that the animals will soon try to run away from their picket-lines</label>
-<label class="opt" data-letter="D"><input type="radio" name="q5" value="D"> <strong>(D)</strong> To emphasize Pa’s skill in caring for livestock before turning them over to Mr. Hanson</label>
+<label class="opt" data-letter="A"><input type="radio" name="q5" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> To show that the animals prefer Minnesota prairie grass over the food they ate on the trail</label>
+<label class="opt" data-letter="B"><input type="radio" name="q5" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> To create a poignant contrast between the animals’ innocent calm and Laura’s quiet heartbreak</label>
+<label class="opt" data-letter="C"><input type="radio" name="q5" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> To suggest that the animals will soon try to run away from their picket-lines</label>
+<label class="opt" data-letter="D"><input type="radio" name="q5" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> To emphasize Pa’s skill in caring for livestock before turning them over to Mr. Hanson</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Author’s Craft / Tone</p><p>Juxtaposes the animals’ unaware calm with Laura’s heartbreak.</p><p>Explanation: The animals chew grass and switch their tails peacefully because &quot;They did not know they had been traded,&quot; which heightens the emotional contrast with Laura, who is seven years old, trying not to cry, and deeply aware of the loss.</p>
 <p>Why other choices are incorrect: The passage makes no mention of their preference for Minnesota grass (A), Pa’s caretaking skill as the point of the scene (D), or any plan to escape (C).</p></div>
 </section>
 <section class="q" data-answer="D">
 <p class="stem">6. According to Pa, why is trading Pet and Patty for oxen the right decision?</p>
-<label class="opt" data-letter="A"><input type="radio" name="q6" value="A"> <strong>(A)</strong> Oxen require less grass and water during dry seasons than Indian ponies do.</label>
-<label class="opt" data-letter="B"><input type="radio" name="q6" value="B"> <strong>(B)</strong> Mr. Hanson refused to sell the dugout unless Pet and Patty were included in the deal.</label>
-<label class="opt" data-letter="C"><input type="radio" name="q6" value="C"> <strong>(C)</strong> Laura has outgrown riding ponies and will soon prefer traveling in a buggy.</label>
-<label class="opt" data-letter="D"><input type="radio" name="q6" value="D"> <strong>(D)</strong> Indian ponies are unsuited for heavy plowing, whereas oxen can break up a large field for wheat.</label>
+<label class="opt" data-letter="A"><input type="radio" name="q6" value="A" onchange="answerQuestion(this)"> <strong>(A)</strong> Oxen require less grass and water during dry seasons than Indian ponies do.</label>
+<label class="opt" data-letter="B"><input type="radio" name="q6" value="B" onchange="answerQuestion(this)"> <strong>(B)</strong> Mr. Hanson refused to sell the dugout unless Pet and Patty were included in the deal.</label>
+<label class="opt" data-letter="C"><input type="radio" name="q6" value="C" onchange="answerQuestion(this)"> <strong>(C)</strong> Laura has outgrown riding ponies and will soon prefer traveling in a buggy.</label>
+<label class="opt" data-letter="D"><input type="radio" name="q6" value="D" onchange="answerQuestion(this)"> <strong>(D)</strong> Indian ponies are unsuited for heavy plowing, whereas oxen can break up a large field for wheat.</label>
 <div class="feedback"><p class="verdict"></p><p class="skill">Skill tested: Supporting Detail</p><p>Ponies are for travel; heavy oxen are needed to plow wheat fields.</p><p>Explanation: Pa explains to Laura that Pet and Patty are &quot;little Indian ponies&quot; suited for traveling and that &quot;plowing is too hard work for them,&quot; whereas &quot;with those big oxen I can break up a great big field and have it ready for wheat next spring.&quot;</p>
 <p>Why other choices are incorrect: (A) Water and grass needs are not compared; (B) Mr. Hanson’s negotiation demands are not stated; (C) Pa mentions a buggy for Ma, not that Laura has outgrown ponies.</p></div>
 </section>
 <div class="controls">
-<button type="button" onclick="checkAnswers()">Check answers</button>
 <button type="button" class="secondary" onclick="resetQuiz()">Retry / reset</button>
-<span id="score" role="status"></span>
+<span id="final-score" role="status"></span>
 </div>
 </div>
-<footer>On the Banks of Plum Creek — ISEE Middle Level intensive reading practice, Chapter 1 of 41.<br>M2 Education · Teacher Elise</footer>
+<footer>On the Banks of Plum Creek by Laura Ingalls Wilder — ISEE Middle Level intensive reading practice, Chapter 1 of 41.<br>M2 Education · Teacher Elise</footer>
 </div><script>
-function checkAnswers(){
-  var qs=document.querySelectorAll('.q');var score=0;
-  qs.forEach(function(q){
-    var ans=q.getAttribute('data-answer');
-    var sel=q.querySelector('input[type=radio]:checked');
-    var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
-    q.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-    var correctLabel=q.querySelector('label.opt[data-letter="'+ans+'"]');
-    if(correctLabel)correctLabel.classList.add('correct');
-    if(sel&&sel.value===ans){score++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
-    else{
-      if(sel){var sl=q.querySelector('label.opt[data-letter="'+sel.value+'"]');if(sl)sl.classList.add('incorrect');
-        verdict.textContent='\u2717 Incorrect \u2014 you chose ('+sel.value+'); correct answer is ('+ans+')';}
-      else{verdict.textContent='\u2717 Not answered \u2014 correct answer is ('+ans+')';}
-      verdict.className='verdict bad';
-    }
-    fb.classList.add('show');
-  });
-  document.getElementById('score').textContent='Score: '+score+' / '+qs.length;
-  document.getElementById('score').scrollIntoView({behavior:'smooth',block:'center'});
+var answeredCount=0;var scoreCount=0;var exerciseStarted=false;
+function totalQuestions(){return document.querySelectorAll('.q').length;}
+function studentLabel(){
+  var n=document.getElementById('student-name').value.trim();
+  var c=document.getElementById('student-class').value.trim();
+  return n+(c?' ('+c+')':'');
 }
-function resetQuiz(){
-  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;});
-  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect');});
-  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
-  document.getElementById('score').textContent='';
-  window.scrollTo({top:0,behavior:'smooth'});
+function updateScore(){
+  var total=totalQuestions();
+  var text='Score: '+scoreCount+' / '+total+' \u00b7 Answered: '+answeredCount+'/'+total;
+  document.getElementById('score').textContent=text;
+  var fin=document.getElementById('final-score');
+  if(answeredCount===total&&total>0){fin.textContent=studentLabel()+' \u2014 Score: '+scoreCount+' / '+total;}
+  else{fin.textContent=text;}
 }
-
-document.getElementById("startBtn").onclick = function(){
-  var name = document.getElementById("studentName").value.trim();
-  var cls = document.getElementById("studentClass").value.trim();
-  if (!name || !cls) {
-    document.getElementById("startError").style.display = "block";
+function startExercise(){
+  var name=document.getElementById('student-name');
+  var cls=document.getElementById('student-class');
+  var err=document.getElementById('start-error');
+  if(!name.value.trim()||!cls.value.trim()){
+    err.textContent='Please enter your name and class before starting.';
+    err.classList.add('show');
+    (!name.value.trim()?name:cls).focus();
     return;
   }
-  document.getElementById("studentLine").textContent = name + " · " + cls;
-  document.getElementById("studentCard").classList.add("hidden");
-  document.getElementById("quizArea").classList.remove("hidden");
-  window.scrollTo(0, 0);
-};
+  err.classList.remove('show');
+  exerciseStarted=true;
+  document.getElementById('start-card').style.display='none';
+  document.getElementById('exercise').hidden=false;
+  document.getElementById('student-line').textContent=studentLabel();
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function startOnEnter(event){if(event.key==='Enter'){event.preventDefault();startExercise();}}
+function answerQuestion(input){
+  if(!exerciseStarted)return;
+  var q=input.closest('.q');
+  if(!q||q.getAttribute('data-done')==='1')return;
+  q.setAttribute('data-done','1');
+  var ans=q.getAttribute('data-answer');
+  var fb=q.querySelector('.feedback');var verdict=fb.querySelector('.verdict');
+  q.querySelectorAll('label.opt').forEach(function(l){
+    l.classList.add('locked');
+    if(l.getAttribute('data-letter')===ans)l.classList.add('correct');
+  });
+  q.querySelectorAll('input[type=radio]').forEach(function(r){r.disabled=true;});
+  answeredCount++;
+  if(input.value===ans){scoreCount++;verdict.textContent='\u2713 Correct \u2014 answer ('+ans+')';verdict.className='verdict good';}
+  else{
+    var chosen=q.querySelector('label.opt[data-letter="'+input.value+'"]');
+    if(chosen)chosen.classList.add('incorrect');
+    verdict.textContent='\u2717 Incorrect \u2014 you chose ('+input.value+'); correct answer is ('+ans+')';
+    verdict.className='verdict bad';
+  }
+  fb.classList.add('show');
+  updateScore();
+}
+function resetQuiz(){
+  answeredCount=0;scoreCount=0;
+  document.querySelectorAll('.q').forEach(function(q){q.removeAttribute('data-done');});
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;r.disabled=false;});
+  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('correct','incorrect','locked');});
+  document.querySelectorAll('.feedback').forEach(function(f){f.classList.remove('show');});
+  updateScore();
+  document.getElementById('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
 </script></body></html>
